@@ -1,0 +1,23 @@
+第十二章 I/O(输入/输出)
+12.1流概述
+12.2输入/输出流
+12.2.1输入流
+InputStream类
+Reader类
+12.2.2输出流
+OutPutStream类
+Writer类
+12.3File类
+12.3.1创建文件对象
+12.3.2文件操作
+12.3.3文件夹操作
+12.4文件输出/输出流
+12.4.1FileInputStream类和FileOutputStream类
+12.4.2FileReader类与FileWriter类
+12.5带缓冲的输入/输出流
+12.5.1BufferedInputStream类与BufferedOutputStream类
+12.5.2BufferedReader类与BufferedWriter类
+12.6难点解答
+12.6.1字节流与字符流
+12.6.2输入/输出流的使用
+12.7小结及补充
