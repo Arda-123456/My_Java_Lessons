@@ -547,6 +547,23 @@ if (father_up4 instanceof Example04_Son) {
 }
 ```
 
+> 💡 **现代写法：instanceof 模式匹配（JDK 16+，JDK 25 推荐）**
+>
+> Java 16 引入了 instanceof 模式匹配，可以在类型检查的同时绑定变量，省去强制类型转换：
+>
+> ```java
+> // 旧写法：先检查，再转换
+> if (father_up4 instanceof Example04_Son) {
+>     Example04_Son son_down_cast = (Example04_Son) father_up4;  // 需要再次强制转换
+>     son_down_cast.functionOne_Son();
+> }
+>
+> // 新写法：模式匹配，一步到位
+> if (father_up4 instanceof Example04_Son son_down_cast) {  // 检查并绑定
+>     son_down_cast.functionOne_Son();
+> }
+> ```
+
 **场景 5：不使用 instanceof 直接向下转型（危险做法）**：
 ```java
 try {

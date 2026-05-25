@@ -167,7 +167,7 @@ super()
 | `equals(Object obj)` | 对象比较 | 判断对象是否相等 |
 | `hashCode()` | 哈希码 | 哈希表、HashSet |
 | `clone()` | 对象克隆 | 创建对象副本 |
-| `finalize()` | 垃圾回收前清理 | Java 9+ 已弃用 |
+| `finalize()` | 垃圾回收前清理 | Java 9+ 弃用，JDK 18+ 标记 forRemoval（计划移除），推荐使用 try-with-resources 或 Cleaner API |
 | `wait()/notify()` | 线程同步 | 多线程编程 |
 
 **示例**：
@@ -340,6 +340,37 @@ if (obj instanceof Runnable) {
 }
 ```
 
+> 💡 **现代写法：instanceof 模式匹配（JDK 16+，JDK 25 推荐）**
+>
+> Java 16 引入了 **instanceof 模式匹配**，可以在类型检查的同时绑定变量，省去强制类型转换：
+>
+> ```java
+> // 旧写法：先检查，再转换
+> if (obj instanceof Dog) {
+>     Dog dog = (Dog) obj;   // 需要再次强制转换
+>     dog.bark();
+> }
+>
+> // 新写法：模式匹配，一步到位
+> if (obj instanceof Dog dog) {   // 检查通过后 dog 自动可用
+>     dog.bark();
+> }
+>
+> // 结合条件表达式使用
+> if (obj instanceof Cat cat && cat.getAge() > 2) {
+>     cat.catchMouse();
+> }
+> ```
+>
+> **新旧对比**：
+>
+> | 特性 | 旧写法 | 模式匹配（JDK 16+） |
+> |------|--------|-------------------|
+> | 语法 | `instanceof Dog` + `(Dog) obj` | `instanceof Dog dog` |
+> | 步骤 | 两步：检查 + 转换 | 一步：检查并绑定 |
+> | 代码量 | 较多 | 更简洁 |
+> | 安全性 | 转换可能出错 | 编译器保证类型安全 |
+
 ### 📝 示例代码位置
 ```
 No7_3/
@@ -492,6 +523,57 @@ public class Duck extends Animal implements Swimmable, Flyable {
 - 优先使用接口（更灵活）
 - 需要共享代码或状态时使用抽象类
 - 实际项目中常常组合使用
+
+> 💡 **现代写法：sealed 密封类（JDK 17+，JDK 25 可用）**
+>
+> Java 17 引入了 **sealed class**（密封类），可以精确控制哪些类可以继承它。这在需要限制继承层次时非常有用：
+>
+> ```java
+> // 旧写法：无法限制继承，任何类都可以继承
+> abstract class Shape {
+>     abstract double area();
+> }
+> // 任何人都可以写 class WeirdShape extends Shape { ... }
+>
+> // 新写法：sealed 密封类，只允许指定的子类继承
+> sealed class Shape permits Circle, Rectangle, Triangle {
+>     abstract double area();
+> }
+>
+> // permitted 子类必须是 final、sealed 或 non-sealed
+> final class Circle extends Shape {
+>     double radius;
+>     double area() { return Math.PI * radius * radius; }
+> }
+>
+> final class Rectangle extends Shape {
+>     double width, height;
+>     double area() { return width * height; }
+> }
+>
+> final class Triangle extends Shape {
+>     double base, height;
+>     double area() { return 0.5 * base * height; }
+> }
+> ```
+>
+> **子类修饰符要求**：
+>
+> | 修饰符 | 含义 |
+> |--------|------|
+> | `final` | 不能再被继承（最严格） |
+> | `sealed` | 继续限制继承（需要 `permits`） |
+> | `non-sealed` | 取消继承限制（任何人可继承） |
+>
+> **sealed 与传统继承的对比**：
+>
+> | 特性 | 普通类 | 抽象类 | sealed 类 |
+> |------|--------|--------|----------|
+> | 可被继承 | 任意类 | 任意类 | 仅 permits 指定的类 |
+> | 编译器检查 | 无 | 无 | 编译器强制检查 |
+> | 模式匹配配合 | 无 | 无 | switch 模式匹配可穷举检查 |
+>
+> **适用场景**：领域模型中类型固定不变的场景（如支付方式、订单状态、表达式类型等）
 
 ### 📝 示例代码位置
 ```
@@ -677,12 +759,107 @@ Thread t = new Thread() {
 - 回调函数
 - 集合排序
 
+> 💡 **现代写法：Lambda 表达式（JDK 8+，JDK 25 推荐）**
+>
+> 当匿名内部类实现的接口**只有一个抽象方法**（函数式接口）时，可以用 Lambda 表达式大幅简化代码：
+>
+> ```java
+> // 1. 实现 Runnable 接口
+> // 旧写法：匿名内部类
+> Runnable r = new Runnable() {
+>     @Override
+>     public void run() {
+>         System.out.println("匿名内部类");
+>     }
+> };
+>
+> // 新写法：Lambda 表达式
+> Runnable r = () -> System.out.println("匿名内部类");
+>
+> // 2. 集合排序
+> // 旧写法
+> Collections.sort(list, new Comparator<String>() {
+>     @Override
+>     public int compare(String s1, String s2) {
+>         return s1.compareTo(s2);
+>     }
+> });
+>
+> // 新写法：Lambda 表达式
+> Collections.sort(list, (s1, s2) -> s1.compareTo(s2));
+> // 或更简洁：
+> list.sort(Comparator.naturalOrder());
+> ```
+>
+> **Lambda 与匿名内部类的区别**：
+>
+> | 特性 | 匿名内部类 | Lambda 表达式 |
+> |------|----------|-------------|
+> | 适用范围 | 任意接口/抽象类 | 仅限函数式接口（只有一个抽象方法） |
+> | 语法 | 较冗长 | 简洁 |
+> | this 指向 | 指向匿名类自身 | 指向外部类 |
+> | 变量捕获 | 可捕获 final 或 effectively final 变量 | 同左 |
+> | 类型信息 | 编译器可推断 | 编译器可推断 |
+>
+> **注意**：Lambda 表达式不能完全替代匿名内部类。当需要实现多个抽象方法、使用 this 指向匿名类自身、或需要访问匿名类的成员时，仍需使用匿名内部类。
+
 ### 📝 示例代码位置
 ```
 No7_6/
 ├── SectionSeven_6.java    # 内部类主类
 └── Example.java           # 综合示例
 ```
+
+> 💡 **现代写法：record 类（JDK 16+，JDK 25 推荐）**
+>
+> Java 16 引入了 **record 类**，专门用于定义纯数据载体类。对于只包含字段、构造方法和 getter 的简单类，record 可以大幅简化代码：
+>
+> ```java
+> // 旧写法：普通类（约 20 行）
+> class No7_6_1A {
+>     int a;
+>     String name;
+>
+>     No7_6_1A(int a, String name) {
+>         this.a = a;
+>         this.name = name;
+>     }
+>
+>     void display() {
+>         System.out.println("a = " + a + ", name = " + name);
+>     }
+> }
+>
+> // 新写法：record 类（1 行）
+> record No7_6_1A(int a, String name) {}
+>
+> // record 自动提供：
+> // - 所有字段的 getter 方法（a()、name()）
+> // - equals()、hashCode() 方法
+> // - toString() 方法
+> // - 构造方法
+>
+> // 使用示例
+> No7_6_1A obj = new No7_6_1A(1, "张三");
+> System.out.println(obj.a());      // getter：1
+> System.out.println(obj.name());   // getter：张三
+> System.out.println(obj);          // toString()：No7_6_1A[a=1, name=张三]
+> ```
+>
+> **record 与普通类的对比**：
+>
+> | 特性 | 普通类 | record 类 |
+> |------|--------|----------|
+> | 定义 | `class` | `record` |
+> | 字段 | 可变 | 自动 final，不可变 |
+> | 构造方法 | 手动编写 | 自动生成 |
+> | getter | `getName()` | `name()` |
+> | equals/hashCode | 需手动重写 | 自动生成 |
+> | toString | 需手动重写 | 自动生成 |
+> | 继承 | 可继承其他类 | 隐式继承 java.lang.Record |
+> | 可变性 | 可变 | 不可变 |
+>
+> **适用场景**：DTO（数据传输对象）、方法返回多个值、不可变数据封装
 
 ---
 
@@ -920,7 +1097,7 @@ System.out.println(s1.equals(s2));   // true（值相同）
 4. **为什么 Java 不支持多重继承？**
 5. **== 和 equals() 的区别？**
 6. **为什么要重写 hashCode()？**
-7. **final、finally、finalize 的区别？**
+7. **final、finally、finalize 的区别？**（注：finalize 在 JDK 18+ 已标记 forRemoval，计划移除）
 8. **向上转型和向下转型的区别？**
 9. **instanceof 的作用和使用场景？**
 10. **匿名内部类的特点和使用场景？**

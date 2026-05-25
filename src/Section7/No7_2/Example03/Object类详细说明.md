@@ -1282,7 +1282,7 @@ System.gc();  // 建议 JVM 进行垃圾回收
 - `wait()`（所有重载版本）
 
 ### 已过时的方法
-- `finalize()`（Java 9+），计划删除
+- `finalize()`（Java 9+ 弃用，JDK 18+ 标记 forRemoval，计划移除）
 
 ### 重要约定
 - 重写 `equals()` 时必须重写 `hashCode()`

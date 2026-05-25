@@ -178,6 +178,61 @@ try {
 - 释放锁资源
 - 清理临时文件
 
+> 💡 **现代写法：try-with-resources（JDK 7+，JDK 25 推荐）**
+>
+> 上述在 finally 块中手动关闭资源的写法已经过时。Java 7 引入了 **try-with-resources** 语句，可以自动关闭实现了 `AutoCloseable` 接口的资源，代码更简洁、更安全：
+>
+> ```java
+> // 旧写法：finally 中手动关闭（冗长，容易遗漏）
+> FileInputStream fis = null;
+> try {
+>     fis = new FileInputStream("data.txt");
+>     // 使用资源
+> } catch (FileNotFoundException e) {
+>     e.printStackTrace();
+> } finally {
+>     if (fis != null) {
+>         try {
+>             fis.close();
+>         } catch (IOException e) {
+>             e.printStackTrace();
+>         }
+>     }
+> }
+>
+> // 新写法：try-with-resources（推荐，自动关闭）
+> try (FileInputStream fis = new FileInputStream("data.txt")) {
+>     // 使用资源
+> } catch (IOException e) {
+>     e.printStackTrace();
+> }  // 离开 try 块后自动调用 fis.close()
+>
+> // 同时管理多个资源（用分号分隔）
+> try (FileInputStream fis = new FileInputStream("input.txt");
+>      FileOutputStream fos = new FileOutputStream("output.txt")) {
+>     // 使用多个资源
+> } catch (IOException e) {
+>     e.printStackTrace();
+> }  // 自动按声明的逆序关闭资源
+> ```
+>
+> **新旧对比**：
+>
+> | 特性 | try-finally 手动关闭 | try-with-resources |
+> |------|-------------------|-------------------|
+> | 代码量 | 冗长 | 简洁 |
+> | 关闭顺序 | 手动控制 | 自动按逆序关闭 |
+> | 异常安全 | close() 异常可能被吞掉 | 保留原始异常，close() 异常作为抑制异常 |
+> | null 检查 | 需要手动判空 | 自动处理 |
+> | 忘记关闭 | 容易遗漏 | 不可能遗漏 |
+>
+> **AutoCloseable 接口**：所有可关闭的资源类都实现了 `java.lang.AutoCloseable` 接口，包括：
+> - `InputStream` / `OutputStream`
+> - `Reader` / `Writer`
+> - `Connection` / `Statement` / `ResultSet`
+> - `Scanner`
+> - 自定义类（实现 `AutoCloseable` 接口并重写 `close()` 方法即可）
+
 3. **多重 catch 块**
 
 **使用规则**：
@@ -536,6 +591,7 @@ No8_3/
 | try-catch-finally 语法 | ⭐⭐⭐⭐⭐ | 高 | 高 | P0 |
 | 多重 catch 块顺序 | ⭐⭐⭐⭐⭐ | 高 | 高 | P0 |
 | finally 块特性 | ⭐⭐⭐⭐ | 中 | 高 | P1 |
+| try-with-resources | ⭐⭐⭐⭐⭐ | 高 | 高 | P0 |
 | throws 关键字 | ⭐⭐⭐⭐⭐ | 高 | 高 | P0 |
 | throw 关键字 | ⭐⭐⭐⭐⭐ | 高 | 高 | P0 |
 | throws 和 throw 的区别 | ⭐⭐⭐⭐⭐ | 高 | 高 | P0 |
@@ -550,6 +606,7 @@ No8_3/
 3. **Error 和 Exception 的区别？**
 4. **try-catch-finally 的执行顺序？**
 5. **finally 块一定会执行吗？**
+6. **try-with-resources 的原理和优势？**
 6. **多重 catch 块的顺序要求？**
 7. **throw 和 throws 的区别？**
 8. **如何自定义异常？**
@@ -564,7 +621,7 @@ No8_3/
 4. ❌ finally 块中使用 return（会覆盖 try/catch 的返回值）
 5. ❌ 使用通用的 Exception 捕获所有异常
 6. ❌ 混淆异常和错误的概念
-7. ❌ 忘记关闭资源（应在 finally 中关闭）
+7. ❌ 忘记关闭资源（推荐使用 try-with-resources 自动关闭）
 8. ❌ 混淆 throws 和 throw 的位置
 9. ❌ 子类重写方法时抛出更多异常
 10. ❌ throw 尝试抛出 Error
@@ -605,7 +662,7 @@ No8_3/
 
 ### 相关知识点
 
-- **try-with-resources**（Java 7+）
+- **try-with-resources**（Java 7+）—— 已在本章补充介绍
 - **异常链**
 - **日志框架**（Log4j、SLF4J 等）
 - **Lambda 表达式**（Java 8+）

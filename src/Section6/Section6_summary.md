@@ -661,8 +661,21 @@ s.withoutArgument();
 
 | 注意事项 | 说明 |
 |---------|------|
-| **finalize() 方法** | Java 9+ 已标记为过时，不保证会被调用，不应依赖它进行资源清理 |
+| **finalize() 方法** | Java 9 已标记为 `@Deprecated`，JDK 18 进一步标记为 `@Deprecated(forRemoval=true)`，意味着该方法**将来会被移除**。不应依赖它进行资源清理 |
 | **System.gc()** | 只是建议 JVM 进行垃圾回收，JVM 可以忽略此请求，无法强制启动 |
+
+> ⚠️ **finalize() 移除警告（JDK 25）**：`finalize()` 方法从 JDK 9 起被标记为过时，JDK 18 起被标记为 `@Deprecated(forRemoval=true)`（即计划在未来版本中移除）。不应在任何新代码中使用 `finalize()`。
+>
+> **替代方案**：
+> - **try-with-resources**（推荐）：实现 `AutoCloseable` 接口，使用 `try-with-resources` 语句自动管理资源
+> - **Cleaner API**（JDK 9+）：`java.lang.ref.Cleaner` 类提供了比 `finalize()` 更安全、更可控的资源清理机制
+>
+> ```java
+> // 推荐写法：try-with-resources
+> try (FileInputStream fis = new FileInputStream("data.txt")) {
+>     // 使用资源
+> }  // 自动调用 close() 方法释放资源
+> ```
 
 ---
 

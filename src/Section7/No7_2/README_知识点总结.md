@@ -218,7 +218,8 @@ public class Resource {
 ```
 
 **⚠️ 重要提示**：
-- Java 9+ 已标记为 **@Deprecated**（弃用）
+- Java 9 已标记为 **@Deprecated**（弃用）
+- JDK 18 起标记为 **@Deprecated(forRemoval=true)**（计划在未来版本中移除）
 - 不保证何时调用，不保证一定调用
 - **替代方案**：
   1. 实现 `AutoCloseable` 接口
@@ -482,14 +483,14 @@ SectionSeven_father (父类：四则运算)
 | toString() | ⭐⭐⭐⭐⭐ | 中 | 高 |
 | getClass() | ⭐⭐⭐ | 中 | 中 |
 | clone() | ⭐⭐⭐ | 低 | 中 |
-| finalize() | ⭐⭐ | 低 | 低（已过时） |
+| finalize() | ⭐⭐ | 低 | 低（JDK 18+ 标记 forRemoval，计划移除） |
 | wait/notify | ⭐⭐⭐⭐ | 中 | 中 |
 
 ### 5.2 常见面试题
 
 1. **== 和 equals() 的区别？**
 2. **为什么要同时重写 equals() 和 hashCode()？**
-3. **final、finally、finalize 的区别？**
+3. **final、finally、finalize 的区别？**（注：finalize 在 JDK 18+ 已标记 forRemoval，计划移除）
 4. **重载和重写的区别？**
 5. **深拷贝和浅拷贝的区别？**
 6. **wait() 和 sleep() 的区别？**

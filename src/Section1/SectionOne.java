@@ -27,8 +27,9 @@ public class SectionOne {
         System.out.println("\n1.1.2 Java的版本");
         System.out.println("Java的版本体系：");
         System.out.println("- Java SE（Standard Edition）：标准版，适用于桌面应用开发");
-        System.out.println("- Java EE（Enterprise Edition）：企业版，适用于企业级应用开发");
-        System.out.println("- Java ME（Micro Edition）：微型版，适用于嵌入式设备开发");
+        System.out.println("- Jakarta EE（Enterprise Edition，原Java EE）：企业版，适用于企业级应用开发");
+        System.out.println("  注：Java EE于2017年由Oracle捐赠给Eclipse基金会，更名为Jakarta EE");
+        System.out.println("- Java ME（Micro Edition）：微型版，适用于嵌入式设备开发（现代开发中较少使用）");
         
         System.out.println("\n1.1.3 Java API文档");
         System.out.println("Java API文档是Java类库的官方文档，包含了所有类和方法的详细说明。");

@@ -47,11 +47,13 @@ public class Example03 {
      */
 
     /**
-     * 2. finalize() - 垃圾回收前的清理（过时方法）
+     * 2. finalize() - 垃圾回收前的清理（已标记移除）
      *    - 功能：在垃圾回收器回收对象之前调用
      *    - 语法：protected void finalize() throws Throwable
      *    - 用途：释放系统资源（如文件、网络连接等）
-     *    - 注意：Java 9 已标记为过时，不推荐使用
+     *    - 注意：Java 9 已标记为 @Deprecated，JDK 18 起标记为 @Deprecated(forRemoval=true)，
+     *            意味着该方法将来会被移除，不应在任何新代码中使用
+     *    - 替代方案：try-with-resources（推荐）、Cleaner API（JDK 9+）
      *
      *    示例代码：
      *    ```java
@@ -335,7 +337,7 @@ public class Example03 {
      - getClass()、notify()、notifyAll()、wait()
 
      已过时的方法：
-     - finalize()（Java 9+）
+     - finalize()（Java 9+ 弃用，JDK 18+ 标记 forRemoval，计划移除）
 
      重要约定：
      - 重写 equals() 时必须重写 hashCode()

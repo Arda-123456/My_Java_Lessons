@@ -97,11 +97,12 @@ public class SectionSix05 {                         //类与对象 补充知识�
          * - 对于实现了AutoCloseable接口的对象，推荐使用try-with-resources语句自动管理
          *<p>
          * 五、垃圾回收相关注意事项
-         * - finalize()方法：Java 9+已标记为过时，不保证会被调用，不应依赖它进行资源清理
+         * - finalize()方法：Java 9已标记为过时，JDK 18起标记为@Deprecated(forRemoval=true)（计划移除），不应依赖它进行资源清理
+         *   替代方案：try-with-resources（推荐）或 Cleaner API（JDK 9+）
          * - System.gc()：只是建议JVM进行垃圾回收，JVM可以忽略此请求，无法强制启动
          */
 
-        //s.finalize();           会报错！注释掉！ - finalize()方法：Java 9+已标记为过时，不保证会被调用，不应依赖它进行资源清理
+        //s.finalize();           会报错！注释掉！ - finalize()方法：Java 9+已弃用，JDK 18+标记forRemoval（计划移除），不应依赖它进行资源清理
         /**手动调用 finalize() 的问题：
          * 1. finalize() 是垃圾回收器自动调用的方法 ，不是给开发者手动调用的
          * 2. Java 9+ 已标记为过时（deprecated）

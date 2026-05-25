@@ -184,6 +184,46 @@ switch (a) {
 }
 ```
 
+> 💡 **现代写法：switch 表达式（JDK 14+，JDK 25 推荐）**
+>
+> Java 14 引入了 **switch 表达式**，使用 `->` 箭头语法，无需 `break`，更简洁安全：
+>
+> ```java
+> int a = 10;
+>
+> // 写法1：switch 表达式（可直接赋值）
+> String result = switch (a) {
+>     case 10 -> "10";
+>     case 9  -> "9";
+>     default -> "输入无效，请重新运行程序";
+> };
+> System.out.println(result);
+>
+> // 写法2：switch 语句（箭头语法，无需 break）
+> switch (a) {
+>     case 10 -> System.out.println("10");
+>     case 9  -> System.out.println("9");
+>     default -> System.out.println("输入无效，请重新运行程序");
+> }
+>
+> // 写法3：多个值匹配（逗号分隔）
+> String level = switch (a) {
+>     case 10, 9 -> "优秀";
+>     case 8, 7  -> "良好";
+>     default    -> "一般";
+> };
+> ```
+>
+> **新旧对比**：
+>
+> | 特性 | 传统 switch 语句 | switch 表达式（JDK 14+） |
+> |------|----------------|------------------------|
+> | 语法 | `case 值:` + `break` | `case 值 ->` |
+> | 穿透问题 | 容易遗漏 break 导致穿透 | 无穿透问题 |
+> | 赋值 | 不能直接赋值 | 可直接赋值给变量 |
+> | 多值匹配 | 需要穿透实现 | 逗号分隔 `case 1, 2, 3` |
+> | 返回值 | 无 | 有 |
+
 ---
 
 ## 3.3 循环语句
@@ -495,6 +535,27 @@ int a = sc.nextInt();                 // 获取整数输入
 String str = sc.nextLine();           // 获取整行输入
 sc.close();                           // 使用完毕后关闭扫描器
 ```
+
+> 💡 **现代写法：try-with-resources（JDK 7+，JDK 25 推荐）**
+>
+> 使用 `try-with-resources` 语句可以自动关闭实现了 `AutoCloseable` 接口的资源，无需手动调用 `close()`：
+>
+> ```java
+> import java.util.Scanner;
+>
+> // 推荐写法：自动关闭 Scanner
+> try (Scanner sc = new Scanner(System.in)) {
+>     int a = sc.nextInt();
+>     String str = sc.nextLine();
+> }  // 离开 try 块后自动调用 sc.close()
+> ```
+>
+> **优点**：
+> - 无需手动调用 `close()`，避免忘记关闭导致资源泄漏
+> - 即使发生异常也能保证资源被关闭
+> - 代码更简洁
+>
+> **注意**：对于 `System.in` 的 Scanner，关闭它也会关闭 `System.in`，后续无法再从控制台读取输入。在简单练习中手动 `close()` 或不关闭均可；在生产环境中推荐使用 `try-with-resources`。
 
 **注意事项**：
 - 使用完毕后应该关闭 Scanner 对象，释放资源

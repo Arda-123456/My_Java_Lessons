@@ -56,9 +56,11 @@
    | 版本 | 全称 | 适用场景 | 特点 |
    |------|------|---------|------|
    | **Java SE** | Standard Edition | 桌面应用开发 | 包含核心类库 |
-   | **Java EE** | Enterprise Edition | 企业级应用开发 | 基于Java SE扩展 |
-   | **Java ME** | Micro Edition | 嵌入式设备开发 | Java SE的子集 |
+   | **Jakarta EE** | Enterprise Edition（原 Java EE） | 企业级应用开发 | 基于Java SE扩展，2017年由Eclipse基金会接管并更名 |
+   | **Java ME** | Micro Edition | 嵌入式设备开发 | Java SE的子集，现代开发中较少使用 |
    | **Java Card** | - | 智能卡等小型设备 | 微型化版本 |
+
+   > ⚠️ **版本名称变更说明**：Java EE 于 2017 年由 Oracle 捐赠给 Eclipse 基金会，更名为 **Jakarta EE**。从 Jakarta EE 9 开始，包名也从 `javax.*` 变更为 `jakarta.*`。旧资料中提到的 "Java EE" 均对应现在的 "Jakarta EE"。
 
 3. **Java API文档**
    - 官方文档，包含所有类和方法的详细说明
@@ -90,6 +92,9 @@ public class HelloWorld {
      - Java 8（广泛使用）
      - Java 11（长期支持）
      - Java 17（长期支持）
+     - Java 21（长期支持）
+     - Java 25（长期支持，最新LTS）
+   - **非LTS版本说明**：Java 还会每6个月发布一个非LTS版本（如 Java 22、23、24、26等），这些版本包含最新特性预览，但不提供长期支持
    - **下载渠道**：
      - Oracle官网：https://www.oracle.com/java/technologies/downloads/
      - OpenJDK：https://openjdk.org/
@@ -120,8 +125,8 @@ public class HelloWorld {
 
    | 命令 | 作用 | 示例输出 |
    |------|------|---------|
-   | `java -version` | 查看Java版本 | java version "17.0.1" |
-   | `javac -version` | 查看编译器版本 | javac 17.0.1 |
+   | `java -version` | 查看Java版本 | java version "25.0.1" |
+   | `javac -version` | 查看编译器版本 | javac 25.0.1 |
    | `java` | 查看运行时帮助 | 显示用法信息 |
    | `javac` | 查看编译器帮助 | 显示用法信息 |
 

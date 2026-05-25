@@ -498,7 +498,7 @@ Section 7.5
 
 1. **4 种访问控制符的区别？**
 2. **package 和 import 的作用？**
-3. **final、finally、finalize 的区别？**
+3. **final、finally、finalize 的区别？**（注：finalize 在 JDK 18+ 已标记 forRemoval，计划移除）
 4. **final 类和抽象类的区别？**
 5. **final 变量和常量的区别？**
 6. **为什么 String 类设计为 final？**

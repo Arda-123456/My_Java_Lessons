@@ -160,6 +160,33 @@ public class Example {
 }
 ```
 
+> 💡 **现代写法：var 局部变量类型推断（JDK 11+，JDK 25 可用）**
+>
+> Java 11 引入了 `var` 关键字，用于局部变量的类型推断。编译器会根据右侧的赋值自动推断变量类型：
+>
+> ```java
+> // 旧写法：显式声明类型
+> String message = "Hello";
+> int count = 0;
+> ArrayList<String> list = new ArrayList<String>();
+> FileInputStream fis = new FileInputStream("data.txt");
+>
+> // 新写法：var 类型推断
+> var message = "Hello";                              // 推断为 String
+> var count = 0;                                      // 推断为 int
+> var list = new ArrayList<String>();                 // 推断为 ArrayList<String>
+> var fis = new FileInputStream("data.txt");          // 推断为 FileInputStream
+> ```
+>
+> **var 的限制**：
+> - ❌ 只能用于局部变量（方法内部），不能用于成员变量
+> - ❌ 声明时必须初始化（`var x;` 不合法）
+> - ❌ 不能用作方法参数类型
+> - ❌ 不能用作返回值类型
+> - ❌ 不能赋值为 null（无法推断类型）
+>
+> **使用建议**：初学阶段建议先掌握显式类型声明，理解 Java 的类型系统后再使用 `var` 简化代码。`var` 适合类型明显、代码可读性不受影响的场景（如 `new` 对象的赋值），不适合类型不明显的场景。
+
 ### 2.2.3 常量
 
 **定义**：程序运行期间不能被修改的值

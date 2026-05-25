@@ -304,6 +304,105 @@ Runnable runnable = new Runnable() {
 
 5. **函数式编程**（Java 8 前）
 
+> 💡 **现代写法：Lambda 表达式简化匿名内部类（JDK 8+，JDK 25 推荐）**
+>
+> 当匿名内部类实现的接口**只有一个抽象方法**（函数式接口）时，可以用 Lambda 表达式大幅简化：
+>
+> ```java
+> // 1. 线程创建
+> // 旧：匿名内部类
+> new Thread(new Runnable() {
+>     @Override
+>     public void run() {
+>         System.out.println("线程运行");
+>     }
+> }).start();
+>
+> // 新：Lambda 表达式
+> new Thread(() -> System.out.println("线程运行")).start();
+>
+> // 2. 集合排序
+> // 旧：匿名内部类
+> Collections.sort(list, new Comparator<String>() {
+>     @Override
+>     public int compare(String s1, String s2) {
+>         return s1.length() - s2.length();
+>     }
+> });
+>
+> // 新：Lambda 表达式
+> Collections.sort(list, (s1, s2) -> s1.length() - s2.length());
+>
+> // 3. GUI 事件处理
+> // 旧：匿名内部类
+> button.addActionListener(new ActionListener() {
+>     @Override
+>     public void actionPerformed(ActionEvent e) {
+>         System.out.println("按钮被点击");
+>     }
+> });
+>
+> // 新：Lambda 表达式
+> button.addActionListener(e -> System.out.println("按钮被点击"));
+> ```
+>
+> **Lambda 与匿名内部类的区别**：
+>
+> | 特性 | 匿名内部类 | Lambda 表达式 |
+> |------|----------|-------------|
+> | 适用范围 | 任意接口/抽象类 | 仅限函数式接口（只有一个抽象方法） |
+> | 语法 | 较冗长 | 简洁 |
+> | this 指向 | 指向匿名类自身 | 指向外部类 |
+> | 可否有状态 | 可以有成员变量 | 无成员变量 |
+>
+> **注意**：Lambda 表达式不能完全替代匿名内部类。当需要实现多个抽象方法、使用 this 指向匿名类自身、或需要访问匿名类的成员变量时，仍需使用匿名内部类。
+
+> 💡 **现代写法：record 类（JDK 16+，JDK 25 推荐）**
+>
+> Java 16 引入了 **record 类**，专门用于定义纯数据载体类。对于只包含字段、构造方法和 getter 的简单类，record 可以大幅简化代码：
+>
+> ```java
+> // 旧写法：普通类（约 20 行）
+> class No7_6_1A {
+>     int a;
+>     String name;
+>
+>     No7_6_1A(int a, String name) {
+>         this.a = a;
+>         this.name = name;
+>     }
+>
+>     void display() {
+>         System.out.println("a = " + a + ", name = " + name);
+>     }
+> }
+>
+> // 新写法：record 类（1 行）
+> record No7_6_1A(int a, String name) {}
+>
+> // record 自动提供：getter、equals()、hashCode()、toString()、构造方法
+>
+> // 使用示例
+> No7_6_1A obj = new No7_6_1A(1, "张三");
+> System.out.println(obj.a());      // getter：1
+> System.out.println(obj.name());   // getter：张三
+> System.out.println(obj);          // toString()：No7_6_1A[a=1, name=张三]
+> ```
+>
+> **record 与普通类的对比**：
+>
+> | 特性 | 普通类 | record 类 |
+> |------|--------|----------|
+> | 定义 | `class` | `record` |
+> | 字段 | 可变 | 自动 final，不可变 |
+> | 构造方法 | 手动编写 | 自动生成 |
+> | getter | `getName()` | `name()` |
+> | equals/hashCode | 需手动重写 | 自动生成 |
+> | toString | 需手动重写 | 自动生成 |
+> | 可变性 | 可变 | 不可变 |
+>
+> **适用场景**：DTO（数据传输对象）、方法返回多个值、不可变数据封装
+
 ---
 
 ## 五、知识点关系图
