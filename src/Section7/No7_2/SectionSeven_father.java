@@ -51,7 +51,7 @@ public class SectionSeven_father {
             result = x / y;
             System.out.println(result);
         } else {
-            IO.println("除数不合法！请输入大于0的除数");
+            System.out.println("除数不合法！请输入大于0的除数");
         }
     }
 }

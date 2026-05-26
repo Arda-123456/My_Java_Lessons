@@ -57,7 +57,7 @@ public class Example02 extends SectionSeven_father {
                 result += i;
             }
         }
-        IO.println(result);
+        System.out.println(result);
     }
 
     /**
@@ -80,7 +80,7 @@ public class Example02 extends SectionSeven_father {
                 result -= i;
             }
         }
-        IO.println(result);
+        System.out.println(result);
     }
 
     /**
@@ -103,7 +103,7 @@ public class Example02 extends SectionSeven_father {
                 result *= i;
             }
         }
-        IO.println(result);
+        System.out.println(result);
     }
 
     /**
@@ -117,16 +117,16 @@ public class Example02 extends SectionSeven_father {
     @Override
     void division(int x, int y) {
         if (y == 0) {
-            IO.println("除数不能为 0！");
+            System.out.println("除数不能为 0！");
             return;
         }
         result = x / y;
         int remainder = x % y;
-        IO.println("商：" + result + ", 余数：" + remainder);
+        System.out.println("商：" + result + ", 余数：" + remainder);
         if (remainder == 0) {
-            IO.println(x + " 能被 " + y + " 整除");
+            System.out.println(x + " 能被 " + y + " 整除");
         } else {
-            IO.println(x + " 不能被 " + y + " 整除");
+            System.out.println(x + " 不能被 " + y + " 整除");
         }
     }
 
@@ -212,8 +212,8 @@ public class Example02 extends SectionSeven_father {
         // 先调用父类的简单加法
         super.add(x, y);
         // 然后扩展功能
-        IO.println("（父类普通加法结果：" + result + "）");
-        IO.println("如果需要累加功能，请使用 add 方法");
+        System.out.println("（父类普通加法结果：" + result + "）");
+        System.out.println("如果需要累加功能，请使用 add 方法");
     }
 
     /**
@@ -227,7 +227,7 @@ public class Example02 extends SectionSeven_father {
         // 调用父类方法
         super.multiply(x, y);
         // 扩展显示
-        IO.println("计算过程：" + x + " × " + y + " = " + result);
+        System.out.println("计算过程：" + x + " × " + y + " = " + result);
     }
 
     /**
@@ -239,7 +239,7 @@ public class Example02 extends SectionSeven_father {
      */
     void minusEmbedded(int x, int y) {
         super.minus(x, y);
-        IO.println("（普通减法已完成）");
+        System.out.println("（普通减法已完成）");
     }
 
     /**
@@ -251,10 +251,10 @@ public class Example02 extends SectionSeven_father {
      */
     void divisionEmbedded(int x, int y) {
         if (y == 0) {
-            IO.println("错误：除数不能为 0");
+            System.out.println("错误：除数不能为 0");
             return;
         }
         super.division(x, y);
-        IO.println("（父类除法已执行，除数检查通过）");
+        System.out.println("（父类除法已执行，除数检查通过）");
     }
 }

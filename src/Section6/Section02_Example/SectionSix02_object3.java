@@ -25,7 +25,7 @@ public class SectionSix02_object3 {                                  //
         Scanner sc = new Scanner(System.in);
         
         // 提示用户输入要累加的数字
-        IO.println("请输入要累加的数字，用空格分隔（输入后按回车）：");
+        System.out.println("请输入要累加的数字，用空格分隔（输入后按回车）：");
         
         // 读取整行输入
         String input = sc.nextLine();
@@ -47,7 +47,7 @@ public class SectionSix02_object3 {                                  //
         int sum = s.calculate_sigma(nums);
         
         // 输出累加结果
-        IO.println("累加结果为：" + sum);
+        System.out.println("累加结果为：" + sum);
         
         // 关闭 Scanner 释放资源
         sc.close();

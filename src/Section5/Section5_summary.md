@@ -179,7 +179,7 @@ e += c;  // 复合赋值运算符，相当于 e = e + c
 ⚠️ **注意**：字符串换行需通过加号"+"连接
 
 ```java
-IO.println("I like " +
+System.out.println("I like " +
            "Java");
 ```
 
@@ -239,8 +239,8 @@ str1.concat(str2);
 ```java
 String f = "a,b,c,d,e,f,g,";
 String g = "h,i,j,k,l,m,n,";
-IO.println(f.concat(g));  // 结果为"a,b,c,d,e,f,g,h,i,j,k,l,m,n,"
-IO.println(f + g.concat("o,p,q,r,s,t,u,v,w,x,y,z"));
+System.out.println(f.concat(g));  // 结果为"a,b,c,d,e,f,g,h,i,j,k,l,m,n,"
+System.out.println(f + g.concat("o,p,q,r,s,t,u,v,w,x,y,z"));
 ```
 
 **特点**：
@@ -267,7 +267,7 @@ char ch1 = 'a';
 boolean bl1 = true;
 boolean bl2 = false;
 
-IO.println("大杂烩：" + b1 + " " + s1 + " " + i1 + " " + l1 + " " + f1 + " " + d1 + " " + bl1 + " " + bl2 + " " + ch1);
+System.out.println("大杂烩：" + b1 + " " + s1 + " " + i1 + " " + l1 + " " + f1 + " " + d1 + " " + bl1 + " " + bl2 + " " + ch1);
 // 所有数据类型都自动转换成字符串输出
 ```
 
@@ -309,7 +309,7 @@ IO.println("大杂烩：" + b1 + " " + s1 + " " + i1 + " " + l1 + " " + f1 + " "
 ### 📝 示例代码
 
 ```java
-IO.println("通过圆括号改变运算优先级：" + (b1 + s1 + i1 + l1 + f1 + d1));
+System.out.println("通过圆括号改变运算优先级：" + (b1 + s1 + i1 + l1 + f1 + d1));
 // 先计算数值和，再转换为字符串
 ```
 
@@ -487,7 +487,7 @@ char[] chars3 = demo3.toCharArray();
 
 // 使用 foreach 循环遍历字符数组
 for (char c : chars1) {
-    IO.print(c + " ");
+    System.out.print(c + " ");
 }
 ```
 
@@ -638,7 +638,7 @@ String[] spl1 = demo2.split(";");  // 使用分号分割
 
 // 遍历分割后的数组
 for (int i = 0; i < spl1.length; i++) {
-    IO.println("索引第" + i + "的元素是：" + spl1[i]);
+    System.out.println("索引第" + i + "的元素是：" + spl1[i]);
 }
 ```
 
@@ -700,8 +700,8 @@ str.trim();
 
 ```java
 String demo4 = "  ???  ";
-IO.println("原字符串：" + demo4);           // "  ???  "
-IO.println("删除首尾的空格：" + demo4.trim()); // "???"
+System.out.println("原字符串：" + demo4);           // "  ???  "
+System.out.println("删除首尾的空格：" + demo4.trim()); // "???"
 ```
 
 ### 5.4.6 比较字符串是否相等
@@ -733,9 +733,9 @@ String d = b;
 String e = c;
 String f = new String(b);
 
-IO.println(b.equals(c));  // true（内容相同）
-IO.println(b.equals(d));  // true（同一对象的引用）
-IO.println(c.equals(e));  // true（内容相同）
+System.out.println(b.equals(c));  // true（内容相同）
+System.out.println(b.equals(d));  // true（同一对象的引用）
+System.out.println(c.equals(e));  // true（内容相同）
 ```
 
 #### == 运算符
@@ -752,10 +752,10 @@ IO.println(c.equals(e));  // true（内容相同）
 ### 📝 示例代码
 
 ```java
-IO.println(b == c);  // false（不同的对象，地址不同）
-IO.println(b == d);  // true（指向同一匿名对象）
-IO.println(c == e);  // true（同一对象）
-IO.println(b == f);  // false（创建了新对象，地址不同）
+System.out.println(b == c);  // false（不同的对象，地址不同）
+System.out.println(b == d);  // true（指向同一匿名对象）
+System.out.println(c == e);  // true（同一对象）
+System.out.println(b == f);  // false（创建了新对象，地址不同）
 ```
 
 #### equals() 与 == 的区别
@@ -785,7 +785,7 @@ str1.equalsIgnoreCase(str2);
 ```java
 String demo5 = "ABC";
 String demo6 = "abc";
-IO.println(demo5.equalsIgnoreCase(demo6));  // true
+System.out.println(demo5.equalsIgnoreCase(demo6));  // true
 ```
 
 #### 空值判断
@@ -798,12 +798,12 @@ IO.println(demo5.equalsIgnoreCase(demo6));  // true
 String a = null;
 String b = "Hello World!";
 
-IO.println(a == b);  // false（空值判断）
+System.out.println(a == b);  // false（空值判断）
 
 try {
-    IO.println(a.equals(b));  // 抛出空指针异常
+    System.out.println(a.equals(b));  // 抛出空指针异常
 } catch (Exception ex) {
-    IO.println("空指针异常：java.lang.NullPointerException");
+    System.out.println("空指针异常：java.lang.NullPointerException");
 }
 ```
 
@@ -900,7 +900,7 @@ sbf1.append("I am sbf1:")
     .append(c)
     .append(d)
     .append(e);
-IO.println(sbf1);
+System.out.println(sbf1);
 ```
 
 #### setCharAt() 方法（修改字符）
@@ -925,7 +925,7 @@ for (int i = 0; i < sbf2.length(); i++) {
     if (sbf2.charAt(i) == ' ')
         sbf2.setCharAt(i, '#');  // 将空格替换为#
 }
-IO.println(sbf2);  // "A#B#C#D#E#F#G"
+System.out.println(sbf2);  // "A#B#C#D#E#F#G"
 ```
 
 #### insert() 方法（插入）
@@ -949,7 +949,7 @@ for (int i = 0; i < 27; i++) {
     if (i % 2 == 0)
         sbf2.insert(i, "^");  // 在偶数索引位置插入^
 }
-IO.println(sbf2);
+System.out.println(sbf2);
 ```
 
 #### reverse() 方法（反转）
@@ -967,7 +967,7 @@ sbf.reverse();
 
 ```java
 StringBuffer sbf4 = sbf2.reverse();
-IO.println(sbf4);
+System.out.println(sbf4);
 ```
 
 #### delete() 方法（删除）
@@ -992,7 +992,7 @@ sbf.delete(start, end);
 
 ```java
 sbf1.delete(3, 33);  // 删除索引 3 到 32 的字符
-IO.println(sbf1);
+System.out.println(sbf1);
 ```
 
 ### 5.5.4 StringBuffer 类似 String 的方法

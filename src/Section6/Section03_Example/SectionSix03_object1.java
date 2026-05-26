@@ -13,23 +13,23 @@ public class SectionSix03_object1 {
         // ==========================================
         // 测试1：使用无参构造方法创建对象
         // ==========================================
-        IO.println("========== 测试无参构造方法 ==========");
+        System.out.println("========== 测试无参构造方法 ==========");
         SectionSix03_class1 obj1 = new SectionSix03_class1();
-        IO.println("对象1的引用：" + obj1);
+        System.out.println("对象1的引用：" + obj1);
 
         // ==========================================
         // 测试2：使用char类型参数的有参构造方法创建对象
         // ==========================================
-        IO.println("\n========== 测试有参构造方法（char） ==========");
+        System.out.println("\n========== 测试有参构造方法（char） ==========");
         SectionSix03_class1 obj2 = new SectionSix03_class1('i');
-        IO.println("对象2的引用：" + obj2);
+        System.out.println("对象2的引用：" + obj2);
 
         // ==========================================
         // 测试3：使用String类型参数的有参构造方法创建对象
         // ==========================================
-        IO.println("\n========== 测试有参构造方法（String） ==========");
+        System.out.println("\n========== 测试有参构造方法（String） ==========");
         SectionSix03_class1 obj3 = new SectionSix03_class1("o");
-        IO.println("对象3的引用：" + obj3);
+        System.out.println("对象3的引用：" + obj3);
 
         // ==========================================
         // 总结：

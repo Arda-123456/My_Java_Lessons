@@ -31,7 +31,7 @@ public class SectionThree0803 {
      * 主方法 - 程序的入口点
      * 功能：演示 while 循环嵌套 for 循环的执行流程
      */
-    static void main() {
+    public static void main(String[] args) {
         // 声明循环变量 i 和 j
         // i：外层 while 循环变量
         // j：内层 for 循环变量

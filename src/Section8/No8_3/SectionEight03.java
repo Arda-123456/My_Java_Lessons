@@ -84,7 +84,7 @@ public class SectionEight03 {
         
         // 拼接并输出结果
         // 输出格式：C 异常信息 error
-        IO.println("Chinese部分：" + s_c + " English部分：" + s_e);
+        System.out.println("Chinese部分：" + s_c + " English部分：" + s_e);
 
         /**
          * throw
@@ -125,7 +125,7 @@ public class SectionEight03 {
             throw new IllegalArgumentException("输入参数不能为负数");
         }
         
-        IO.println("输入的数字是：" + number);
+        System.out.println("输入的数字是：" + number);
     }
     
     /**
@@ -144,6 +144,6 @@ public class SectionEight03 {
             // 抛出自定义异常
             throw new AgeException("年龄不合法，必须在 0-150 之间");
         }
-        IO.println("设置的年龄是：" + age);
+        System.out.println("设置的年龄是：" + age);
     }
 }

@@ -32,7 +32,7 @@ public class SectionThree07 {
     /**
      * 主方法 - 程序的入口点
      */
-    static void main() {
+    public static void main(String[] args) {
         // 声明循环变量 x（在 for 循环外部声明）
         int x;
         

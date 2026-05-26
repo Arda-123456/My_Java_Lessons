@@ -28,7 +28,7 @@ public class SectionThree0802 {
      * 主方法 - 程序的入口点
      * 功能：演示 while 循环嵌套的执行流程
      */
-    static void main() {
+    public static void main(String[] args) {
         // 创建 Scanner 扫描器对象，用于接收控制台输入
         Scanner sc = new Scanner(System.in);
         

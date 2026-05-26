@@ -105,7 +105,7 @@ public class Example02 extends SectionSeven_father {
         for (int i = x; i <= y; i++) {
             result += i;
         }
-        IO.println(result);
+        System.out.println(result);
     }
     
     // 重写乘法：实现累乘功能
@@ -115,19 +115,19 @@ public class Example02 extends SectionSeven_father {
         for (int i = x; i <= y; i++) {
             result *= i;
         }
-        IO.println(result);
+        System.out.println(result);
     }
     
     // 重写除法：实现因式分解
     @Override
     void division(int x, int y) {
         if (y == 0) {
-            IO.println("除数不能为 0！");
+            System.out.println("除数不能为 0！");
             return;
         }
         result = x / y;
         int remainder = x % y;
-        IO.println("商：" + result + ", 余数：" + remainder);
+        System.out.println("商：" + result + ", 余数：" + remainder);
     }
 }
 ```
@@ -146,8 +146,8 @@ int f_add(int x, int y) {
 ```java
 void addEmbedded(int x, int y) {
     super.add(x, y);  // 先调用父类方法
-    IO.println("（父类普通加法结果：" + result + "）");
-    IO.println("如果需要累加功能，请使用 add 方法");
+    System.out.println("（父类普通加法结果：" + result + "）");
+    System.out.println("如果需要累加功能，请使用 add 方法");
 }
 ```
 

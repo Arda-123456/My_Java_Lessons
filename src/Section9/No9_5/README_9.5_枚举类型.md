@@ -223,13 +223,13 @@ public enum BasicOperation implements Operation {
 
 ---
 
-## 九、JDK 26 补充说明
+## 九、JDK 25 LTS 补充说明
 
-### 9.1 switch 语句的增强（JEP 530 - 第四次预览）
+### 9.1 switch 语句的增强（JEP 441 - 预览特性）
 
-**⚠️ JDK 26 新特性**：Java 26 中 switch 语句支持原始类型（primitive types）的模式匹配（第四次预览）。虽然这主要影响 instanceof 和原始类型的 switch，但枚举在 switch 中的使用更加灵活。
+**💡 JDK 25 LTS 特性**：Java 21 引入模式匹配增强，JDK 25 LTS 中 switch 语句支持更灵活的模式匹配。
 
-**示例：switch 原始类型模式匹配（JDK 26 预览特性）**：
+**示例：switch 模式匹配**：
 ```java
 // JDK 26 中的 switch 原始类型模式匹配
 Object obj = 42;
@@ -251,9 +251,9 @@ switch (num) {
 }
 ```
 
-### 9.2 Lazy Constants（JEP 526 - 第二次预览）
+### 9.2 Lazy Constants（JEP 502 - 预览特性）
 
-JDK 26 引入了 Lazy Constants（懒加载常量），允许延迟初始化常量字段。这与枚举常量的惰性初始化有相似之处：
+JDK 25 LTS 引入了 Lazy Constants（懒加载常量）的预览，允许延迟初始化常量字段。这与枚举常量的惰性初始化有相似之处：
 
 ```java
 // JDK 26 中的 Lazy Constants 示例
@@ -267,9 +267,9 @@ class Config {
 }
 ```
 
-### 9.3 final 语义增强（JEP 500）
+### 9.3 final 语义增强（JEP 499 - 结构化锁定预览）
 
-JDK 26 对 final 关键字的语义进行了强化（"Prepare to Make Final Mean Final"），这对枚举常量的不可变性有更严格的保证。
+JDK 25 LTS 对 final 关键字的语义进行了强化（"Prepare to Make Final Mean Final" 的前期准备），这对枚举常量的不可变性有更严格的保证。
 
 ---
 

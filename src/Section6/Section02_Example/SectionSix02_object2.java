@@ -45,9 +45,9 @@ public class SectionSix02_object2 {
         // ==========================================
 
         // 输出修改前的半径值
-        IO.println("========== 逐个修改的半径值 ==========");
+        System.out.println("========== 逐个修改的半径值 ==========");
         for (double i : radius) {
-            IO.println("圆的半径: " + i);
+            System.out.println("圆的半径: " + i);
         }
 
         // 调用引用参数方法 cycle_perimeter
@@ -57,9 +57,9 @@ public class SectionSix02_object2 {
         s.cycle_perimeter(radius);
 
         // 输出修改后的结果（此时数组中的值已经被改为周长）
-        IO.println("\n========== 逐个修改后的周长值 ==========");
+        System.out.println("\n========== 逐个修改后的周长值 ==========");
         for (double j : radius) {
-            IO.println("圆的周长: " + j);
+            System.out.println("圆的周长: " + j);
         }
 
         // ==========================================

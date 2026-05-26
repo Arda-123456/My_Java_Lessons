@@ -20,7 +20,7 @@ public class SectionThree0906 {
      * 主方法 - 程序的入口点
      * 功能：演示在 for 循环中使用 continue 语句输出 10 以内的奇数
      */
-    static void main() {
+    public static void main(String[] args) {
         // for 循环：i 从 1 到 10
         // - 初始化：int i = 1，循环变量 i 从 1 开始
         // - 条件：i <= 10，当 i 小于等于 10 时继续循环

@@ -18,7 +18,7 @@ public class SectionThree0905 {
      * 主方法 - 程序的入口点
      * 功能：演示在 do-while 循环中使用 continue 语句输出 100 以内的奇数
      */
-    static void main() {
+    public static void main(String[] args) {
         // 声明并初始化循环变量 count，从 1 开始
         int count = 1;
         

@@ -58,7 +58,7 @@ public class SectionSix02 {                 //类与对象 成员变量和成员
      * void表示该方法没有返回值
      */
     void withoutArgument() {
-        IO.println("无参方法 - 没有参数也没有返回值");
+        System.out.println("无参方法 - 没有参数也没有返回值");
     }
 
     /**
@@ -67,7 +67,7 @@ public class SectionSix02 {                 //类与对象 成员变量和成员
      * @return 返回int类型的0
      */
     int argument_int() {
-        IO.println("返回基本数据类型（int）");
+        System.out.println("返回基本数据类型（int）");
         return 0;
     }
 
@@ -77,7 +77,7 @@ public class SectionSix02 {                 //类与对象 成员变量和成员
      * @return 返回double类型的0.1
      */
     double argument_double() {
-        IO.println("返回基本数据类型（double）");
+        System.out.println("返回基本数据类型（double）");
         return 0.1;
     }
 
@@ -87,7 +87,7 @@ public class SectionSix02 {                 //类与对象 成员变量和成员
      * @return 返回字符'a'
      */
     char argument_char() {
-        IO.println("返回基本数据类型（char）");
+        System.out.println("返回基本数据类型（char）");
         return 'a';
     }
 
@@ -97,7 +97,7 @@ public class SectionSix02 {                 //类与对象 成员变量和成员
      * @return 返回true
      */
     boolean argument_boolean() {
-        IO.println("返回基本数据类型（boolean）");
+        System.out.println("返回基本数据类型（boolean）");
         return true;
     }
 
@@ -107,7 +107,7 @@ public class SectionSix02 {                 //类与对象 成员变量和成员
      * @return 返回字符串"String"
      */
     String argument_string() {
-        IO.println("返回字符串字面量");
+        System.out.println("返回字符串字面量");
         return "String";
     }
 
@@ -118,7 +118,7 @@ public class SectionSix02 {                 //类与对象 成员变量和成员
      * @return 返回新创建的字符串对象
      */
     String returnStringObject() {
-        IO.println("返回一个字符串对象（使用new创建）");
+        System.out.println("返回一个字符串对象（使用new创建）");
         return new String("Object");
     }
 
@@ -129,7 +129,7 @@ public class SectionSix02 {                 //类与对象 成员变量和成员
      * @return 返回值为100的Integer对象
      */
     Integer returnIntegerObject() {
-        IO.println("返回Integer包装类对象");
+        System.out.println("返回Integer包装类对象");
         return Integer.valueOf(100);
     }
 
@@ -140,7 +140,7 @@ public class SectionSix02 {                 //类与对象 成员变量和成员
      * @return 返回值为3.14159的Double对象
      */
     Double returnDoubleObject() {
-        IO.println("返回Double包装类对象");
+        System.out.println("返回Double包装类对象");
         return Double.valueOf(3.14159);
     }
 
@@ -151,7 +151,7 @@ public class SectionSix02 {                 //类与对象 成员变量和成员
      * @return 返回包含1-5的int数组
      */
     int[] returnIntArray() {
-        IO.println("返回int数组对象");
+        System.out.println("返回int数组对象");
         return new int[]{1, 2, 3, 4, 5};
     }
 
@@ -162,7 +162,7 @@ public class SectionSix02 {                 //类与对象 成员变量和成员
      * @return 返回新创建的SectionSix02对象
      */
     SectionSix02 returnSelfObject() {                       //注意：此方法是一个普通的成员方法，不是构造方法！构造方法的方法名必须与类名一致！
-        IO.println("返回当前类对象");                          //这里 返回值类型：SectionSix02  方法名：returnSelfObject
+        System.out.println("返回当前类对象");                          //这里 返回值类型：SectionSix02  方法名：returnSelfObject
         return new SectionSix02();
     }
 
@@ -172,7 +172,7 @@ public class SectionSix02 {                 //类与对象 成员变量和成员
      * @param message 传入的字符串参数
      */
     void hasArgumentNoReturn(String message) {
-        IO.println("有参数无返回值的方法，接收到: " + message);
+        System.out.println("有参数无返回值的方法，接收到: " + message);
     }
 
     /**
@@ -183,8 +183,8 @@ public class SectionSix02 {                 //类与对象 成员变量和成员
      * @param num Integer对象参数
      */
     void takeObjectAsArgument(String str, Integer num) {
-        IO.println("接收对象作为参数的方法");
-        IO.println("字符串对象: " + str);
-        IO.println("Integer对象: " + num);
+        System.out.println("接收对象作为参数的方法");
+        System.out.println("字符串对象: " + str);
+        System.out.println("Integer对象: " + num);
     }
 }

@@ -71,7 +71,7 @@ Object
 | floatValue() | float | 返回此 Number 对象的值（转换为 float） |
 | doubleValue() | double | 返回此 Number 对象的值（转换为 double） |
 
-**⚠️ JDK 26 补充**：Java 21+ 为 Number 类新增了精确转换方法（如 `intValueExact()`），溢出时会抛出 ArithmeticException，与 Math.addExact() 类似。
+**💡 补充**：Java 21+ 为 Number 类新增了精确转换方法（如 `intValueExact()`），溢出时会抛出 ArithmeticException，与 Math.addExact() 类似。
 
 ### 2.3 数值转换注意事项
 
@@ -109,7 +109,7 @@ int i = d.intValue();  // 丢失小数部分，结果为 123
 | `Integer(long value)` | 以 long 值创建 Integer 对象 | ⚠️ 已过时（Java 9+） |
 | `Integer(Integer value)` | 以 Integer 对象创建新 Integer 对象 | ⚠️ 已过时（Java 9+） |
 
-**⚠️ JDK 26 注意**：Integer 的构造方法自 Java 9 起被标记为过时（@Deprecated），推荐使用 `valueOf()` 或自动装箱。
+**⚠️ 注意**：Integer 的构造方法自 Java 9 起被标记为过时（@Deprecated），推荐使用 `valueOf()` 或自动装箱。
 
 **推荐的创建方式（Java 9+）**：
 ```java

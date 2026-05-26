@@ -17,7 +17,7 @@ public class SectionThree05 {
     /**
      * 主方法 - 程序的入口点
      */
-    static void main() {
+    public static void main(String[] args) {
         // 初始化循环变量 x，从 1 开始
         int x = 1;
         

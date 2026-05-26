@@ -97,9 +97,9 @@ public class SectionFour01 {
         // 语法：数组名.length
         // 注意：length 是数组的属性，不是方法，所以不需要加括号
         String[] array5 = {"王先生", "红小姐", "橙小姐", "黄小姐", "绿小姐", "蓝小姐", "靛小姐", "紫小姐"};
-        IO.println("该班级共有" + array5.length + "人");    // 输出：该班级共有 8 人
+        System.out.println("该班级共有" + array5.length + "人");    // 输出：该班级共有 8 人
         // 通过索引访问数组元素，索引从 0 开始
-        IO.println("分别是:" + array5[0] + " " + array5[1] + " " + array5[2] + " " + array5[3] + " " + array5[4] + " " + array5[5] + " " + array5[6] + " " + array5[7]);
+        System.out.println("分别是:" + array5[0] + " " + array5[1] + " " + array5[2] + " " + array5[3] + " " + array5[4] + " " + array5[5] + " " + array5[6] + " " + array5[7]);
 
 
         // ==================== 一维数组的使用场景 ====================
@@ -110,7 +110,7 @@ public class SectionFour01 {
         // month 从 0 开始，到 11 结束（共 12 个月）
         for (int month = 0; month < 12; month++) {
             // day[month] 访问数组中索引为 month 的元素
-            IO.println((month) + "月有" + day[month] + "天");
+            System.out.println((month) + "月有" + day[month] + "天");
         }
         // 输出结果：
         // 0 月有 31 天

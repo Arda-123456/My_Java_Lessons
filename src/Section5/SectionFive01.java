@@ -32,13 +32,13 @@ public class SectionFive01 {
         char[] charArray2 = {'零', '壹', '贰', '叁', '肆', '伍', '陆', '柒', '捌', '玖', '拾'};
         String g = new String(charArray2, 2, 3);             //从索引（offset）2的位置提取数量（count）3个元素
 
-        IO.println("a=" + a);
-        IO.println("b=" + b);
-        IO.println("c=" + c);
-        IO.println("d=" + d);
-        IO.println("e=" + e);
-        IO.println("f=" + f);
-        IO.println("g=" + g);
-        IO.println("name=" + name);
+        System.out.println("a=" + a);
+        System.out.println("b=" + b);
+        System.out.println("c=" + c);
+        System.out.println("d=" + d);
+        System.out.println("e=" + e);
+        System.out.println("f=" + f);
+        System.out.println("g=" + g);
+        System.out.println("name=" + name);
     }
 }

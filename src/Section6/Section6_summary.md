@@ -423,19 +423,19 @@ public SectionSix03(int inside) {
 ```java
 // 无参构造方法
 public SectionSix03() {
-    IO.println("【无参构造方法被调用】");
+    System.out.println("【无参构造方法被调用】");
 }
 
 // 有参构造方法 1
 public SectionSix03(int inside) {
-    IO.println("【有参构造方法 1 被调用】");
+    System.out.println("【有参构造方法 1 被调用】");
     a2 = 2;
 }
 
 // 有参构造方法 2
 public SectionSix03(double outside) {
-    IO.println("【有参构造方法 2 被调用】");
-    IO.println("参数值 + a3 = " + (outside + a3));
+    System.out.println("【有参构造方法 2 被调用】");
+    System.out.println("参数值 + a3 = " + (outside + a3));
 }
 ```
 
@@ -726,7 +726,7 @@ public SectionSix06(String name, int age) {
 
 ```java
 public void introduce() {
-    IO.println("大家好，我是" + this.name + "，今年" + this.age + "岁");
+    System.out.println("大家好，我是" + this.name + "，今年" + this.age + "岁");
     this.ask_name();  // 调用 ask_name 方法
 }
 ```
@@ -772,7 +772,7 @@ public class SectionSix06 {
     
     // 普通成员方法
     public void ask_name() {
-        IO.println("你好，我是" + this.name);
+        System.out.println("你好，我是" + this.name);
     }
     
     // 返回当前对象
@@ -932,8 +932,8 @@ static int add(int a, int b) {
 }
 
 static void printStaticInfo() {
-    IO.println("静态变量 staticCount = " + staticCount);
-    IO.println("静态常量 PI = " + PI);
+    System.out.println("静态变量 staticCount = " + staticCount);
+    System.out.println("静态常量 PI = " + PI);
 }
 ```
 
@@ -968,8 +968,8 @@ static {
 
 ```java
 static {
-    IO.println("【静态代码块被调用】");
-    IO.println("类加载时自动执行，且只执行一次");
+    System.out.println("【静态代码块被调用】");
+    System.out.println("类加载时自动执行，且只执行一次");
 }
 ```
 

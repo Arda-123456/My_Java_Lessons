@@ -172,64 +172,64 @@ public class Student {
      * 学生上学
      */
     public void goToSchool() {
-        IO.println("I am going to school");
+        System.out.println("I am going to school");
     }
 
     /**
      * 学生回家
      */
     public void goToHome() {
-        IO.println("I am going home");
+        System.out.println("I am going home");
     }
 
     /**
      * 学生自我介绍
      */
     public void introduceSelf() {
-        IO.println("I am " + name + ", I am " + age + " years old, I am " + sex + ", My enrollment time is " + time + ", I am in " + classes);
+        System.out.println("I am " + name + ", I am " + age + " years old, I am " + sex + ", My enrollment time is " + time + ", I am in " + classes);
     }
 
     /**
      * 学生上课
      */
     public void classStart() {
-        IO.println("I am having class");
+        System.out.println("I am having class");
     }
 
     /**
      * 学生下课
      */
     public void classEnd() {
-        IO.println("I am ending class");
+        System.out.println("I am ending class");
     }
 
     /**
      * 学生做作业
      */
     public void doHomework() {
-        IO.println("I am doing homework");
+        System.out.println("I am doing homework");
     }
 
     /**
      * 学生提交作业
      */
     public void submitHomework() {
-        IO.println("I am submitting homework");
+        System.out.println("I am submitting homework");
     }
 
     /**
      * 获取学生完整信息
      */
     public void getFullInformation() {
-        IO.println("Student Information:");
-        IO.println("Name: " + name);
-        IO.println("Age: " + age);
-        IO.println("Number: " + number);
-        IO.println("Email: " + email);
-        IO.println("Phone: " + phone);
-        IO.println("Sex: " + sex);
-        IO.println("Enrollment Time: " + time);
-        IO.println("Class: " + classes);
+        System.out.println("Student Information:");
+        System.out.println("Name: " + name);
+        System.out.println("Age: " + age);
+        System.out.println("Number: " + number);
+        System.out.println("Email: " + email);
+        System.out.println("Phone: " + phone);
+        System.out.println("Sex: " + sex);
+        System.out.println("Enrollment Time: " + time);
+        System.out.println("Class: " + classes);
     }
 
 }

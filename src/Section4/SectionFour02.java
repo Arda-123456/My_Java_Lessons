@@ -16,7 +16,7 @@ public class SectionFour02 {
      * 主方法 - 程序的入口点
      * 功能：演示二维数组的基本操作
      */
-    public static void main() {
+    public static void main(String[] args) {
         // ==================== 声明二维数组 ====================
         // Java 类型数组声明样式：
         // 方式一（推荐）：数组元素类型 数组名字 [][];
@@ -138,19 +138,19 @@ public class SectionFour02 {
         name[2] = new char[]{'蓝', '小', '姐'};    // 第三行：蓝小姐
         
         // 横板输出二维数组
-        IO.println("-----横板输出-----");
+        System.out.println("-----横板输出-----");
         // 外层循环遍历行
         for (int row = 0; row < 3; row++) {
             // 内层循环遍历列
             for (int col = 0; col < 3; col++) {
                 // 输出第 row 行第 col 列的元素
-                IO.print(name[row][col]);
+                System.out.print(name[row][col]);
             }
             // 根据行号的奇偶性输出不同的符号
             if (row % 2 == 0)                      // 偶数行（0, 2）
-                IO.println("?");
+                System.out.println("?");
             else                                   // 奇数行（1）
-                IO.println("!");
+                System.out.println("!");
         }
         // 输出结果：
         // 红小姐?
@@ -177,12 +177,12 @@ public class SectionFour02 {
         for (int num = 0; num < 3; num++) {
             // 输出当前行的信息
             // array9.length 返回行数（第一维的长度）
-            IO.print("a[" + num + "]行中有" + array9.length + "个元素");
+            System.out.print("a[" + num + "]行中有" + array9.length + "个元素");
             // 使用 foreach 循环遍历当前行的所有元素
             for (int tmp : array9[num]) {
-                IO.print(tmp);
+                System.out.print(tmp);
             }
-            IO.println();                          // 换行
+            System.out.println();                          // 换行
         }
         // 输出结果：
         // a[0] 行中有 3 个元素 00000

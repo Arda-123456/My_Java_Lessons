@@ -27,7 +27,7 @@ public class SectionThree0901 {
      * 主方法 - 程序的入口点
      * 功能：实现一个简单的猜数字游戏
      */
-    static void main() {
+    public static void main(String[] args) {
         // 声明并初始化计数器变量，用于记录玩家 b 的猜测次数
         int count = 0;
         

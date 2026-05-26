@@ -195,7 +195,7 @@ array4[2] = 3;                // 给第三个元素赋值
 
 ```java
 String[] array5 = {"王先生", "红小姐", "橙小姐", "黄小姐", "绿小姐", "蓝小姐", "靛小姐", "紫小姐"};
-IO.println("该班级共有" + array5.length + "人");    // 输出：该班级共有 8 人
+System.out.println("该班级共有" + array5.length + "人");    // 输出：该班级共有 8 人
 ```
 
 ⚠️ **注意**：
@@ -212,7 +212,7 @@ IO.println("该班级共有" + array5.length + "人");    // 输出：该班级�
 // 存储每个月的天数
 int[] day = new int[]{31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
 for (int month = 0; month < 12; month++) {
-    IO.println((month) + "月有" + day[month] + "天");
+    System.out.println((month) + "月有" + day[month] + "天");
 }
 ```
 
@@ -376,15 +376,15 @@ name[1] = new char[]{'绿', '显', '平'};
 name[2] = new char[]{'蓝', '显', '平'};
 
 // 横板输出
-IO.println("-----横板输出-----");
+System.out.println("-----横板输出-----");
 for (int row = 0; row < 3; row++) {
     for (int col = 0; col < 3; col++) {
-        IO.print(name[row][col]);
+        System.out.print(name[row][col]);
     }
     if (row % 2 == 0)
-        IO.println("?");
+        System.out.println("?");
     else
-        IO.println("!");
+        System.out.println("!");
 }
 ```
 
@@ -424,11 +424,11 @@ array9[2] = new int[]{0, 0, 0};          // 第三行 3 个元素
 
 ```java
 for (int num = 0; num < 3; num++) {
-    IO.print("a[" + num + "]行中有" + array9.length + "个元素");
+    System.out.print("a[" + num + "]行中有" + array9.length + "个元素");
     for (int tmp : array9[num]) {
-        IO.print(tmp);
+        System.out.print(tmp);
     }
-    IO.println();
+    System.out.println();
 }
 ```
 
@@ -462,7 +462,7 @@ int[][][] array7 = new int[3][3][3];    // 三维数组
 
 ```java
 for (int i = 0; i < array.length; i++) {
-    IO.println(array[i]);
+    System.out.println(array[i]);
 }
 ```
 
@@ -474,9 +474,9 @@ for (int i = 0; i < array.length; i++) {
 int[][] a = new int[][] {{0, 0, 0}, {0, 1, 0}, {1, 0, 1}};
 for (int i = 0; i < a.length; i++) {              // 遍历第一维（行）
     for (int j = 0; j < a[i].length; j++) {       // 遍历第二维（列）
-        IO.print(a[i][j]);
+        System.out.print(a[i][j]);
     }
-    IO.println();
+    System.out.println();
 }
 ```
 
@@ -488,7 +488,7 @@ for (int i = 0; i < a.length; i++) {              // 遍历第一维（行）
 
 ```java
 for (int element : array) {
-    IO.println(element);
+    System.out.println(element);
 }
 ```
 
@@ -499,9 +499,9 @@ for (int element : array) {
 ```java
 for (int[] int1 : a) {              // 依次将 a 的每一行赋值给 int1[]
     for (int int2 : int1) {         // 依次将 int1[] 的每个元素赋值给 int2
-        IO.print(int2);
+        System.out.print(int2);
     }
-    IO.println();
+    System.out.println();
 }
 ```
 
@@ -525,14 +525,14 @@ import java.util.Arrays;
 int[] b = new int[5];
 Arrays.fill(b, 1);    // 将数组 b 的所有元素设置为 1
 for (int i = 0; i < b.length; i++) {
-    IO.println("第" + i + "个元素是：" + b[i]);
+    System.out.println("第" + i + "个元素是：" + b[i]);
 }
 
 // 填充 String 类型数组
 String[] c = new String[5];
 Arrays.fill(c, "王先生");    // 将数组 c 的所有元素设置为"王先生"
 for (int i = 0; i < 5; i++) {
-    IO.println("第" + i + "个元素是：" + c[i]);
+    System.out.println("第" + i + "个元素是：" + c[i]);
 }
 ```
 

@@ -18,7 +18,7 @@ public class SectionSix02_class1 {                                  //演示类�
      */
     int calculate_add(int a, int b) {
         int result = a + b;
-        IO.println();
+        System.out.println();
         return result;
     }
 
@@ -30,7 +30,7 @@ public class SectionSix02_class1 {                                  //演示类�
      */
     int calculate_minus(int a, int b) {
         int result = a - b;
-        IO.println();
+        System.out.println();
         return result;
     }
 
@@ -42,7 +42,7 @@ public class SectionSix02_class1 {                                  //演示类�
      */
     int calculate_multiply(int a, int b) {
         int result = a * b;
-        IO.println();
+        System.out.println();
         return result;
     }
 
@@ -55,9 +55,9 @@ public class SectionSix02_class1 {                                  //演示类�
     int calculate_division(int a, int b) {
         int result = -1;
         if (b < 0)
-            IO.println("被除数不能小于0");
+            System.out.println("被除数不能小于0");
         result = a / b;
-        IO.println();
+        System.out.println();
         return result;
     }
 

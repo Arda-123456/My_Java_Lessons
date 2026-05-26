@@ -1,7 +1,7 @@
 package Section5;
 
 public class SectionFive05 {
-    static void main() {                                                  //可变字符串StringBuffer类
+    public static void main(String[] args) {                                                  //可变字符串StringBuffer类
         //StringBuffer类是线程安全的可变字符串序列，一个类似于String类的字符串缓冲区。两者本质上一致，但前者执行效率更高。
         // StringBuffer类创建的字符串序列可修改，且实体容量会随着存放的字符串变化而变化。
 
@@ -17,30 +17,30 @@ public class SectionFive05 {
         boolean d = true;
         String e = "大河之剑天上来";
         sbf1.append("I am sbf1:").append(a).append(b).append(c).append(d).append(e);
-        IO.println(sbf1);
+        System.out.println(sbf1);
 
         //setCharAt(int index,char ch); 方法修改指定索引处的字符 语法：sbf.setCharAt(index,ch) index-索引 ch-任意字符（替换原有字符）
         for (int i = 0; i < sbf2.length(); i++) {
             if (sbf2.charAt(i) == ' ')
                 sbf2.setCharAt(i, '#');
         }
-        IO.println(sbf2);
+        System.out.println(sbf2);
 
         //insert(int offset,String str); 方法将字符串str插入到索引值为offset的位置上 语法：sbf.insert(offset,str)
         for (int i = 0; i < 27; i++) {
             if (i % 2 == 0)
                 sbf2.insert(i, "^");
         }
-        IO.println(sbf2);
+        System.out.println(sbf2);
 
         //reverse(); 方法将原字符串序列进行反序 语法：sbf.reverse()
         StringBuffer sbf4 = sbf2.reverse();
-        IO.println(sbf4);
+        System.out.println(sbf4);
 
         //delete(int start,int end); 方法删/移除字符串中的字符，从索引start开始一直到end-1处，若end-1超出最大索引范围则一直到序列尾部，若start=end则不发生任何更改
         //语法：sbf.delete(start,end); start-起始索引（包含） end-结束索引（不包含）
         sbf1.delete(3,33);
-        IO.println(sbf1);
+        System.out.println(sbf1);
 
         //StringBuffer类中类似String类的方法
         StringBuffer sbf5 = new StringBuffer("红橙黄绿蓝靛紫");
@@ -49,6 +49,6 @@ public class SectionFive05 {
         int index = sbf5.indexOf("黄绿蓝");                                     //获取"黄绿蓝"字符串所在的索引位置
         String substr = sbf5.substring(1,5);                                   //截取从索引1开始值索引5之间的字符串
         StringBuffer tmp = sbf5.replace(2,4,"*****");            //将从索引2开始至4之间的字符串序列替换成"*****"
-        IO.println(l+" "+ch+" "+index+" "+substr+" "+tmp);
+        System.out.println(l+" "+ch+" "+index+" "+substr+" "+tmp);
     }
 }

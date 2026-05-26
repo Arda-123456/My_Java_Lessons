@@ -18,7 +18,7 @@ public class SectionThree04 {
     /**
      * 主方法 - 程序的入口点
      */
-    static void main() {
+    public static void main(String[] args) {
         // 创建 Scanner 扫描器对象，用于接收控制台输入
         Scanner sc = new Scanner(System.in);
         

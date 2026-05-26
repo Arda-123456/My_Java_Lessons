@@ -235,7 +235,7 @@ double r3 = Math.random() * 9.0 + 1.0;
 
 ---
 
-## 四、Java 8+ 新增方法
+## 四、JDK 8+ 新增方法
 
 ### 4.1 精确算术运算（溢出时抛出异常）
 
@@ -263,7 +263,7 @@ double r3 = Math.random() * 9.0 + 1.0;
 | getExponent(d) | int | 返回 d 的无偏指数 |
 | fma(a, b, c) | double/float | 融合乘加运算（a * b + c） |
 
-**⚠️ JDK 26 补充**：Math 类在后续版本中持续优化。Java 20+ 引入了 `Math.clamp()` 方法，用于将值限制在指定范围内：
+**💡 补充**：Math 类在后续版本中持续优化。Java 20+ 引入了 `Math.clamp()` 方法，用于将值限制在指定范围内：
 ```java
 Math.clamp(value, min, max);  // 如果 value < min 返回 min，如果 value > max 返回 max，否则返回 value
 ```

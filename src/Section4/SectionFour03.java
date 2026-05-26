@@ -15,7 +15,7 @@ public class SectionFour03 {
      * 主方法 - 程序的入口点
      * 功能：演示数组的基本操作
      */
-    static void main() {
+    public static void main(String[] args) {
         // ==================== 双 for 循环遍历二维数组 ====================
         // 创建一个 3x3 的二维数组
         int[][] a = new int[][] {{0, 0, 0}, {0, 1, 0}, {1, 0, 1}};
@@ -27,10 +27,10 @@ public class SectionFour03 {
             // a[i].length 返回第 i 行的列数（第二维的长度）
             for (int j = 0; j < a[i].length; j++) {
                 // 输出第 i 行第 j 列的元素
-                IO.print(a[i][j]);
+                System.out.print(a[i][j]);
             }
             // 每行输出结束后换行
-            IO.println();
+            System.out.println();
         }
         // 输出结果：
         // 000
@@ -51,10 +51,10 @@ public class SectionFour03 {
             // int1：要遍历的一维数组
             for (int int2 : int1) {
                 // 输出当前元素的值
-                IO.print(int2);
+                System.out.print(int2);
             }
             // 每行输出结束后换行
-            IO.println();
+            System.out.println();
         }
         // 输出结果：
         // 000
@@ -73,7 +73,7 @@ public class SectionFour03 {
         Arrays.fill(b, 1);                       // 将数组 b 的所有元素设置为 1
         // 遍历输出数组 b 的所有元素
         for (int i = 0; i < b.length; i++) {
-            IO.println("第" + i + "个元素是：" + b[i]);
+            System.out.println("第" + i + "个元素是：" + b[i]);
         }
         // 输出结果：
         // 第 0 个元素是：1
@@ -87,7 +87,7 @@ public class SectionFour03 {
         Arrays.fill(c, "王先生");                // 将数组 c 的所有元素设置为"王先生"
         // 遍历输出数组 c 的所有元素
         for (int i = 0; i < 5; i++) {
-            IO.println("第" + i + "个元素是：" + c[i]);
+            System.out.println("第" + i + "个元素是：" + c[i]);
         }
         // 输出结果：
         // 第 0 个元素是：王先生

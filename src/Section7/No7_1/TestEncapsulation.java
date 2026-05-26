@@ -36,7 +36,7 @@ public class TestEncapsulation {
         student.setClasses("Class A");
         
         // 模拟学校一天的活动
-        IO.println("\n--- A new day begins ---");
+        System.out.println("\n--- A new day begins ---");
         
         // 学校开学
         school.openSchool();
@@ -45,19 +45,19 @@ public class TestEncapsulation {
         school.reject();
         
         // 教师活动
-        IO.println("\n=== teachers actions ===");
+        System.out.println("\n=== teachers actions ===");
         // 教师上班
         teacher.goToWork();
         teacher.prepare();
         
         // 学生活动
-        IO.println("\n=== students actions ===");
+        System.out.println("\n=== students actions ===");
         // 学生上学
         student.goToSchool();
         student.introduceSelf();
         
         // 教师活动
-        IO.println("\n=== teachers actions ===");
+        System.out.println("\n=== teachers actions ===");
         // 教师获取学生信息
         teacher.getInformation(student);
         
@@ -67,17 +67,17 @@ public class TestEncapsulation {
         teacher.introduceSelf();
         
         // 学生活动
-        IO.println("\n=== students actions ===");
+        System.out.println("\n=== students actions ===");
         // 学生上课
         student.classStart();
         
         // 教师活动
-        IO.println("\n=== teachers actions ===");
+        System.out.println("\n=== teachers actions ===");
         // 教师开会
         teacher.meeting();
         
         // 学生活动
-        IO.println("\n=== students actions ===");
+        System.out.println("\n=== students actions ===");
         // 学生下课
         student.classEnd();
         
@@ -90,7 +90,7 @@ public class TestEncapsulation {
         student.getFullInformation();
         
         // 教师活动
-        IO.println("\n=== teachers actions ===");
+        System.out.println("\n=== teachers actions ===");
         // 教师修改作业
         teacher.modifyHomework();
         
@@ -103,6 +103,6 @@ public class TestEncapsulation {
         // 学校放学
         school.closeSchool();
         
-        IO.println("\n--- A day ends ---");
+        System.out.println("\n--- A day ends ---");
     }
 }

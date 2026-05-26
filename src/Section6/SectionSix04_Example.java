@@ -20,7 +20,7 @@ public class SectionSix04_Example {
     public void doString1(String name) {
         int id = 0;                                             //方法级别的局部变量，只在 doString1 方法内有效
         for (int i = 0; i < 10; i++) {                          //i 是 for 循环的循环变量，只在 for 循环内有效
-            IO.println(name + String.valueOf(i));
+            System.out.println(name + String.valueOf(i));
         }
     }
 
@@ -32,10 +32,10 @@ public class SectionSix04_Example {
     public void doString2(String name) {
         int id = 0;                                             //方法级别的局部变量，只在 doString2 方法内有效
         for (int i = 0; i < 10; i++) {                          //i 是 for 循环的循环变量，只在 for 循环内有效
-            IO.println(name + String.valueOf(i));
+            System.out.println(name + String.valueOf(i));
         }
         for (int i = 0; i < 5; i++) {                           //i 是 for 循环的循环变量，只在 for 循环内有效
-            IO.println(name + String.valueOf(i));
+            System.out.println(name + String.valueOf(i));
         }
     }
 
@@ -48,7 +48,7 @@ public class SectionSix04_Example {
         int id = 0;                                             //方法级别的局部变量，只在 doString3 方法内有效
         for (int i = 0; i < 10; i++) {                          //i 是 for 循环的循环变量，只在当前 for 循环内有效
             for (int j = 0; j < 10; j++) {                      //j 是 for 循环的循环变量，只在当前 for 循环内有效
-                IO.println(name + String.valueOf(i) + String.valueOf(j));
+                System.out.println(name + String.valueOf(i) + String.valueOf(j));
             }
         }
     }
@@ -70,11 +70,11 @@ public class SectionSix04_Example {
      *    public void doString(String name) {
      *         int id = 0;
      *         for (int i = 0; i < 10; i++) {
-     *             IO.println(name + String.valueOf(i));
+     *             System.out.println(name + String.valueOf(i));
      *         }
      *         for (int i = 0; i < 5; i++) {
      *             int id = 1;                                                        //不合法的定义，在嵌套区域中重复定义局部变量id
-     *             IO.println(name + String.valueOf(id) + String.valueOf(id));
+     *             System.out.println(name + String.valueOf(id) + String.valueOf(id));
      *         }
      *     }
      *

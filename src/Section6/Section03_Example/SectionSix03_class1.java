@@ -34,8 +34,8 @@ public class SectionSix03_class1 {
      * 用于创建对象并输出成员变量的默认值
      */
     public SectionSix03_class1() {
-        IO.println("【无参构造方法被调用】");
-        IO.println("成员变量默认值：" + a1 + " " + b1 + " " + c1 + " " + d1 + " " + e1);
+        System.out.println("【无参构造方法被调用】");
+        System.out.println("成员变量默认值：" + a1 + " " + b1 + " " + c1 + " " + d1 + " " + e1);
     }
 
     /**
@@ -46,14 +46,14 @@ public class SectionSix03_class1 {
      * @param inside 传入的char类型参数
      */
     public SectionSix03_class1(char inside) {
-        IO.println("【有参构造方法（参数类型：char）被调用】");
+        System.out.println("【有参构造方法（参数类型：char）被调用】");
         a2 = 2;
         b2 = 0.2;
         c2 = 'b';
         d2 = "BCD";
         e2 = true;
-        IO.println("参数值: " + inside);
-        IO.println("成员变量值: " + a2 + " " + b2 + " " + c2 + " " + d2 + " " + e2);
+        System.out.println("参数值: " + inside);
+        System.out.println("成员变量值: " + a2 + " " + b2 + " " + c2 + " " + d2 + " " + e2);
     }
 
     /**
@@ -64,8 +64,8 @@ public class SectionSix03_class1 {
      * @param outside 传入的String类型参数
      */
     public SectionSix03_class1(String outside) {
-        IO.println("【有参构造方法（参数类型：String）被调用】");
-        IO.println("参数值: " + outside);
-        IO.println("成员变量值: " + a3 + " " + b3 + " " + c3 + " " + d3 + " " + e3);
+        System.out.println("【有参构造方法（参数类型：String）被调用】");
+        System.out.println("参数值: " + outside);
+        System.out.println("成员变量值: " + a3 + " " + b3 + " " + c3 + " " + d3 + " " + e3);
     }
 }

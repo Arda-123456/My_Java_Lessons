@@ -85,9 +85,9 @@ public class SectionSix07 {                                     //static 关键�
     }
 
     static void printStaticInfo() {                             // 静态方法 - 打印静态信息
-        IO.println("静态变量 staticCount = " + staticCount);
-        IO.println("静态常量 PI = " + PI);
-        IO.println("静态常量 APP_NAME = " + APP_NAME);
+        System.out.println("静态变量 staticCount = " + staticCount);
+        System.out.println("静态常量 PI = " + PI);
+        System.out.println("静态常量 APP_NAME = " + APP_NAME);
     }
 
     // ==================== 四、静态代码块 ====================
@@ -110,9 +110,9 @@ public class SectionSix07 {                                     //static 关键�
      * 3. 通常用于初始化静态资源
      */
     static { // 静态代码块 - 初始化静态变量
-        IO.println("=== 静态代码块执行 ===");
+        System.out.println("=== 静态代码块执行 ===");
         staticCount = 100;                                      // 初始化静态变量
-        IO.println("静态代码块初始化 staticCount = " + staticCount);
+        System.out.println("静态代码块初始化 staticCount = " + staticCount);
     }
 
     // ==================== 实例方法（用于对比） ====================
@@ -125,33 +125,33 @@ public class SectionSix07 {                                     //static 关键�
     // ==================== 主方法 - 演示使用 ====================
 
     public static void main(String[] args) {
-        IO.println("=== 静态变量演示 ===");
-        IO.println("初始 staticCount = " + staticCount);
+        System.out.println("=== 静态变量演示 ===");
+        System.out.println("初始 staticCount = " + staticCount);
 
         // 调用静态方法
         incrementStaticCount();                                 // 调用静态方法 - 增加静态计数器
         incrementStaticCount();                                 // 调用静态方法 - 增加静态计数器
-        IO.println("调用两次 incrementStaticCount 后 = " + staticCount);
+        System.out.println("调用两次 incrementStaticCount 后 = " + staticCount);
 
-        IO.println("\n=== 创建对象，对比静态变量和实例变量 ===");
+        System.out.println("\n=== 创建对象，对比静态变量和实例变量 ===");
 
         SectionSix07 obj1 = new SectionSix07();                 // 创建对象1
         obj1.incrementInstanceCount();                          // 调用实例方法 - 增加实例计数器
-        IO.println("obj1.instanceCount = " + obj1.instanceCount);   // 输出实例计数器
-        IO.println("obj1.staticCount = " + obj1.staticCount);       // 可以通过对象访问静态变量（不推荐）
+        System.out.println("obj1.instanceCount = " + obj1.instanceCount);   // 输出实例计数器
+        System.out.println("obj1.staticCount = " + obj1.staticCount);       // 可以通过对象访问静态变量（不推荐）
 
         SectionSix07 obj2 = new SectionSix07(); // 创建对象2
         obj2.incrementInstanceCount();                          // 调用实例方法 - 增加实例计数器
         obj2.incrementInstanceCount();                          // 调用实例方法 - 增加实例计数器
-        IO.println("obj2.instanceCount = " + obj2.instanceCount);
-        IO.println("obj2.staticCount = " + obj2.staticCount);   // 静态变量是共享的
+        System.out.println("obj2.instanceCount = " + obj2.instanceCount);
+        System.out.println("obj2.staticCount = " + obj2.staticCount);   // 静态变量是共享的
 
-        IO.println("\n=== 通过类名访问静态成员（推荐方式） ===");
-        IO.println("SectionSix07.staticCount = " + SectionSix07.staticCount);
-        IO.println("SectionSix07.PI = " + SectionSix07.PI);
-        IO.println("SectionSix07.add(10, 20) = " + SectionSix07.add(10, 20));
+        System.out.println("\n=== 通过类名访问静态成员（推荐方式） ===");
+        System.out.println("SectionSix07.staticCount = " + SectionSix07.staticCount);
+        System.out.println("SectionSix07.PI = " + SectionSix07.PI);
+        System.out.println("SectionSix07.add(10, 20) = " + SectionSix07.add(10, 20));
 
-        IO.println("\n=== 调用静态方法打印信息 ===");
+        System.out.println("\n=== 调用静态方法打印信息 ===");
         printStaticInfo();                                      // 调用静态方法 - 打印静态信息
     }
 }

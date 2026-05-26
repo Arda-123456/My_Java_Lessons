@@ -79,8 +79,8 @@ public class SectionSix03 {                 //类与对象 构造方法
      * 如果没有定义任何构造方法，编译器会自动生成这样的构造方法
      */
     public SectionSix03() {
-        IO.println("【无参构造方法被调用】");
-        IO.println("成员变量默认值：" + a1 + " " + b1 + " " + c1 + " " + d1 + " " + e1);
+        System.out.println("【无参构造方法被调用】");
+        System.out.println("成员变量默认值：" + a1 + " " + b1 + " " + c1 + " " + d1 + " " + e1);
     }
 
     /*
@@ -92,14 +92,14 @@ public class SectionSix03 {                 //类与对象 构造方法
      * @param inside 传入的参数
      */
     public SectionSix03(int inside) {                           //在构造方法中对成员变量进行初始化，每次创建对象时由构造方法来初始化成员变量
-        IO.println("【有参构造方法1被调用】");                 //更灵活，每个对象可以有不同的初始值
+        System.out.println("【有参构造方法1被调用】");                 //更灵活，每个对象可以有不同的初始值
         a2 = 2;                                                 
         b2 = 0.2;
         c2 = 'b';
         d2 = "BCD";
         e2 = true;
-        IO.println("参数值 + a2 = " + (inside + a2));
-        IO.println("其他成员变量：" + b2 + " " + c2 + " " + d2 + " " + e2);
+        System.out.println("参数值 + a2 = " + (inside + a2));
+        System.out.println("其他成员变量：" + b2 + " " + c2 + " " + d2 + " " + e2);
     }
 
     /*
@@ -111,9 +111,9 @@ public class SectionSix03 {                 //类与对象 构造方法
      * @param outside 传入的参数
      */
     public SectionSix03(double outside) {                       //成员变量在声明时已经初始化，构造方法直接使用这些已有的值
-        IO.println("【有参构造方法2被调用】");                 //所有对象创建时这些变量的初始值都相同
-        IO.println("参数值 + a3 = " + (outside + a3));
-        IO.println("其他成员变量：" + b3 + " " + c3 + " " + d3 + " " + e3);
+        System.out.println("【有参构造方法2被调用】");
+        System.out.println("参数值 + a3 = " + (outside + a3));
+        System.out.println("其他成员变量：" + b3 + " " + c3 + " " + d3 + " " + e3);
     }
 
     /**

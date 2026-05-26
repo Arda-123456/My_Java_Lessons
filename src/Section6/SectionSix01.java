@@ -46,6 +46,6 @@ package Section6;
  */
 public class SectionSix01 {
     static void main(String[] args) {
-        IO.println("面向对象编程");
+        System.out.println("面向对象编程");
     }
 }

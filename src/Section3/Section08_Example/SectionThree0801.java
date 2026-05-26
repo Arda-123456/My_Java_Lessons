@@ -23,7 +23,7 @@ public class SectionThree0801 {
      * 主方法 - 程序的入口点
      * 功能：使用 for 循环嵌套输出 9×9 乘法表
      */
-    static void main() {
+    public static void main(String[] args) {
         // 声明两个循环变量
         // a：代表行数（外层循环变量）
         // b：代表列数（内层循环变量）

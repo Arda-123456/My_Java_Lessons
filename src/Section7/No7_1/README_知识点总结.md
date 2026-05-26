@@ -103,13 +103,13 @@ public void setAge(int age) {
 
 // 行为方法示例
 public void goToSchool() {
-    IO.println("I am going to school");
+    System.out.println("I am going to school");
 }
 
 public void getFullInformation() {
-    IO.println("Student Information:");
-    IO.println("Name: " + name);
-    IO.println("Age: " + age);
+    System.out.println("Student Information:");
+    System.out.println("Name: " + name);
+    System.out.println("Age: " + age);
     // 其他信息...
 }
 ```
@@ -154,11 +154,11 @@ public void teachingClass() {
     School school = new School("School Name", "Address", "Phone", "Email", "Website");
     school.setGrade("Grade 1");
     school.setClasses("Class A");
-    IO.println("I am teaching " + subject + " in " + school.getGrade() + " " + school.getClasses());
+    System.out.println("I am teaching " + subject + " in " + school.getGrade() + " " + school.getClasses());
 }
 
 public void getInformation(Student student) {
-    IO.println("My student " + student.getName() + " is " + student.getAge() + " years old, he is " + student.getSex() + ", he is in " + student.getTime() + ", he is in " + student.getClasses());
+    System.out.println("My student " + student.getName() + " is " + student.getAge() + " years old, he is " + student.getSex() + ", he is in " + student.getTime() + ", he is in " + student.getClasses());
 }
 ```
 
@@ -211,13 +211,13 @@ public School(String schoolName, String address, String phone, String email, Str
 
 // 行为方法示例
 public void showInformation() {
-    IO.println("Welcome to our school");
-    IO.println("school information:");
-    IO.println("School Name: " + schoolName);
-    IO.println("Address: " + address);
-    IO.println("Phone: " + phone);
-    IO.println("Email: " + email);
-    IO.println("Website: " + website);
+    System.out.println("Welcome to our school");
+    System.out.println("school information:");
+    System.out.println("School Name: " + schoolName);
+    System.out.println("Address: " + address);
+    System.out.println("Phone: " + phone);
+    System.out.println("Email: " + email);
+    System.out.println("Website: " + website);
 }
 ```
 

@@ -45,7 +45,7 @@ public class Example02 {
      * 2. 由于产生了异常，程序跳转到第一个 catch 块（ArithmeticException）执行
      * 3. catch 块中演示了异常对象的常用方法
      * 4. 最后执行 finally 块
-     * 5. 执行 try-catch-finally 之后的代码（IO.println("end")）
+     * 5. 执行 try-catch-finally 之后的代码（System.out.println("end")）
      * 
      * 程序执行顺序：
      * try 块产生异常 -> 匹配 catch(ArithmeticException) -> finally 块 -> try-catch-finally 之后的代码
@@ -54,24 +54,24 @@ public class Example02 {
         try {
             // 除零操作会抛出 ArithmeticException
             // 由于产生了异常，这行代码不会完成打印，程序会跳转到 catch 块
-            IO.println(3 / 0);
+            System.out.println(3 / 0);
             
         } catch (ArithmeticException e) {
             // 捕获算术异常（如除零操作、溢出等）
             // 注意：getMessage() 对于 ArithmeticException 通常返回 null
             // 这是因为 Java 标准库中 ArithmeticException 构造函数默认不设置详细消息
-            IO.println("捕获到 ArithmeticException 算术异常");
+            System.out.println("捕获到 ArithmeticException 算术异常");
             
             // 获取异常的详细描述信息
             // 对于 ArithmeticException，通常返回 null
             // 对于其他异常（如 IllegalArgumentException），返回具体的错误描述
             String message = e.getMessage();
-            IO.println("getMessage(): " + message);
+            System.out.println("getMessage(): " + message);
             
             // 获取异常的完整描述（类名 + 消息）
             // 格式：java.lang.ArithmeticException: / by zero
             String fullDesc = e.toString();
-            IO.println("toString(): " + fullDesc);
+            System.out.println("toString(): " + fullDesc);
             
             // 打印异常的堆栈跟踪信息
             // 包含：异常类型、异常消息、发生异常的文件、类、方法、行号
@@ -82,28 +82,28 @@ public class Example02 {
             // 如果异常是由另一个异常引起的（通过 initCause() 或构造函数设置），则返回原因异常
             // 如果没有原因异常，则返回 null
             Throwable cause = e.getCause();
-            IO.println("getCause(): " + cause);
+            System.out.println("getCause(): " + cause);
             
         } catch (Exception e) {
             // 兜底捕获：捕获所有其他类型的异常
             // 注意：由于 ArithmeticException 已经被上面的 catch 块捕获，
             // 所以只有当 try 块中产生非 ArithmeticException 的异常时，才会执行这里
-            IO.println("捕获到其他类型的异常");
+            System.out.println("捕获到其他类型的异常");
             
             // 获取异常的详细描述信息
             String message = e.getMessage();
-            IO.println("getMessage(): " + message);
+            System.out.println("getMessage(): " + message);
             
             // 获取异常的完整描述
             String fullDesc = e.toString();
-            IO.println("toString(): " + fullDesc);
+            System.out.println("toString(): " + fullDesc);
             
             // 打印异常的堆栈跟踪信息
             e.printStackTrace();
             
             // 获取原因异常
             Throwable cause = e.getCause();
-            IO.println("getCause(): " + cause);
+            System.out.println("getCause(): " + cause);
         } finally {
             // finally 块：无论是否产生异常都会执行
             // 通常用于释放资源，如：
@@ -111,11 +111,11 @@ public class Example02 {
             // - 关闭数据库连接（Connection、ResultSet、Statement 等）
             // - 释放锁资源
             // - 清理临时文件
-            IO.println("finally 块：无论如何都会执行");
+            System.out.println("finally 块：无论如何都会执行");
         }
         
         // try-catch-finally 结构之后的代码
         // 由于异常已经被 catch 块捕获并处理，程序会正常执行到这里
-        IO.println("end - 程序正常结束");
+        System.out.println("end - 程序正常结束");
     }
 }

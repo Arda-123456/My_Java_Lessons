@@ -28,30 +28,30 @@ public class SectionSix08 {         //类的主方法
 
     // 静态方法示例
     static void staticMethod() {
-        IO.println("这是一个静态方法，可以直接在main中调用");
+        System.out.println("这是一个静态方法，可以直接在main中调用");
     }
 
     // 实例方法示例
     void instanceMethod() {
-        IO.println("这是一个实例方法，需要通过对象调用");
+        System.out.println("这是一个实例方法，需要通过对象调用");
     }
 
     //主方法演示
     public static void main(String[] args) {
-        IO.println("=== 主方法演示 ===");
-        IO.println("命令行参数个数: " + args.length);
+        System.out.println("=== 主方法演示 ===");
+        System.out.println("命令行参数个数: " + args.length);
         
         if (args.length > 0) {
-            IO.println("\n参数列表:");
+            System.out.println("\n参数列表:");
             for (int i = 0; i < args.length; i++) {
-                IO.println((i + 1) + ". " + args[i]);
+                System.out.println((i + 1) + ". " + args[i]);
             }
         } else {
-            IO.println("\n未传入任何命令行参数");
+            System.out.println("\n未传入任何命令行参数");
         }
         
         // 演示调用其他方法
-        IO.println("\n=== 调用其他方法演示 ===");
+        System.out.println("\n=== 调用其他方法演示 ===");
         staticMethod();                                         // 调用静态方法
         
         SectionSix08 obj = new SectionSix08();

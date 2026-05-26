@@ -116,35 +116,35 @@ public class Teacher {
      * 教师上班
      */
     public void goToWork() {
-        IO.println("I am going to work");
+        System.out.println("I am going to work");
     }
 
     /**
      * 教师回家
      */
     public void goToHome() {
-        IO.println("I am going home");
+        System.out.println("I am going home");
     }
 
     /**
      * 教师自我介绍
      */
     public void introduceSelf() {
-        IO.println("I am " + name + ", My email is '" + email + "', My phone is " + phone + "I am your " + subject + " teacher");
+        System.out.println("I am " + name + ", My email is '" + email + "', My phone is " + phone + "I am your " + subject + " teacher");
     }
 
     /**
      * 教师备课
      */
     public void prepare() {
-        IO.println("I am preparing for the class");
+        System.out.println("I am preparing for the class");
     }
 
     /**
      * 教师授课
      */
     public void teach() {
-        IO.println("I teach " + subject);
+        System.out.println("I teach " + subject);
     }
 
     /**
@@ -154,14 +154,14 @@ public class Teacher {
         School school = new School("School Name", "Address", "Phone", "Email", "Website");
         school.setGrade("Grade 1");
         school.setClasses("Class A");
-        IO.println("I am teaching " + subject + " in " + school.getGrade() + " " + school.getClasses());
+        System.out.println("I am teaching " + subject + " in " + school.getGrade() + " " + school.getClasses());
     }
 
     /**
      * 教师开会
      */
     public void meeting() {
-        IO.println("We are meeting with captain");
+        System.out.println("We are meeting with captain");
     }
 
     /**
@@ -169,14 +169,14 @@ public class Teacher {
      * @param student 学生对象
      */
     public void getInformation(Student student) {
-        IO.println("My student " + student.getName() + " is " + student.getAge() + " years old, he is " + student.getSex() + ", he is in " + student.getTime() + ", he is in " + student.getClasses());
+        System.out.println("My student " + student.getName() + " is " + student.getAge() + " years old, he is " + student.getSex() + ", he is in " + student.getTime() + ", he is in " + student.getClasses());
     }
 
     /**
      * 教师修改作业
      */
     public void modifyHomework() {
-        IO.println("I have modified homework, today we need to finish chapter 10");
+        System.out.println("I have modified homework, today we need to finish chapter 10");
     }
 
     /**
@@ -184,8 +184,8 @@ public class Teacher {
      * @param student 学生对象
      */
     public void checkHomeworkStatus(Student student) {
-        IO.println("Checking homework status for student " + student.getName());
-        IO.println("Student " + student.getName() + " has submitted homework");
+        System.out.println("Checking homework status for student " + student.getName());
+        System.out.println("Student " + student.getName() + " has submitted homework");
     }
 
 }

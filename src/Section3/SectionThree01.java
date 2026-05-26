@@ -14,7 +14,7 @@ public class SectionThree01 {
     /**
      * 主方法 - 程序的入口点
      */
-    static void main() {
+    public static void main(String[] args) {
         // 提示用户输入
         System.out.println("请输入一个小于 10 的数");
         

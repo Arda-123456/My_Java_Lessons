@@ -135,7 +135,7 @@ void add(int x, int y) {
     for (int i = x; i <= y; i++) {
         result += i;  // 累加
     }
-    IO.println(result);
+    System.out.println(result);
 }
 ```
 

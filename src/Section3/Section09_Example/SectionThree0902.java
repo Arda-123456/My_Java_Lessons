@@ -31,7 +31,7 @@ public class SectionThree0902 {
      * 主方法 - 程序的入口点
      * 功能：实现一个简单的密码验证系统
      */
-    static void main() {
+    public static void main(String[] args) {
         // 预设的正确密码
         // String 是字符串类型，用双引号包围
         String a = "123456";

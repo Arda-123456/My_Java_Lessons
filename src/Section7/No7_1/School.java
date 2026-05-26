@@ -160,36 +160,36 @@ public class School {
      * 显示学校信息
      */
     public void showInformation() {
-        IO.println("Welcome to our school");
-        IO.println("school information:");
-        IO.println("School Name: " + schoolName);
-        IO.println("Address: " + address);
-        IO.println("Phone: " + phone);
-        IO.println("Email: " + email);
-        IO.println("Website: " + website);
+        System.out.println("Welcome to our school");
+        System.out.println("school information:");
+        System.out.println("School Name: " + schoolName);
+        System.out.println("Address: " + address);
+        System.out.println("Phone: " + phone);
+        System.out.println("Email: " + email);
+        System.out.println("Website: " + website);
     }
 
     /**
      * 学校拒绝未登记人员访问
      */
     public void reject() {
-        IO.println("You are not allow to enter our school.");
+        System.out.println("You are not allow to enter our school.");
     }
 
     /**
      * 开学
      */
     public void openSchool() {
-        IO.println("Now is 7:00 am.");
-        IO.println("Welcome to our school");
+        System.out.println("Now is 7:00 am.");
+        System.out.println("Welcome to our school");
     }
 
     /**
      * 放学
      */
     public void closeSchool() {
-        IO.println("Now is 17:00 pm.");
-        IO.println("Good bye.");
+        System.out.println("Now is 17:00 pm.");
+        System.out.println("Good bye.");
     }
 }
 
