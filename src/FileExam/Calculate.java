@@ -1,3 +1,5 @@
+package FileExam;
+
 public class Calculate {                                            //实例代码：计算类
     public int a;
     public int b;

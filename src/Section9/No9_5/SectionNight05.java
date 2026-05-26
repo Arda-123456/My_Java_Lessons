@@ -1,7 +1,7 @@
 package Section9.No9_5;
 
 /**
- * 枚举类型（Enum）
+ * 9.5 枚举类型（Enum）
  * 
  * 枚举类型是一种特殊的数据类型，它允许你定义一组常量。传统常量开发中习惯性地被定义在接口中。例如创建接口Constant，在Constant接口中定义两个常
  * 量Constant.A和Constant.B。语法如下：

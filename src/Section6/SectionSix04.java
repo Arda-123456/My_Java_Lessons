@@ -44,7 +44,7 @@ public class SectionSix04 {                 //类与对象 局部变量
         int id = 1;
 
         // 局部变量2：name（在方法内部定义）
-        String name = "王显平";
+        String name = "王先生";
 
         // 可以同时访问成员变量和局部变量
         return count + id + name;

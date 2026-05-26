@@ -12,7 +12,7 @@ import java.util.Date;
 import java.util.Locale;
 
 /**
- * Date 类与 DateFormat 类
+ * 9.4 Date 类与 DateFormat 类
  * 
  * ==============================================================================
  * 一、Date 类

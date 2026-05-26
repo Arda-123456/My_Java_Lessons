@@ -79,7 +79,7 @@ public class SectionSix06 {                 //类与对象 this关键字
         obj1.ask_name();
 
         IO.println("\n--- 测试2：有参构造方法（两个参数）---");
-        SectionSix06 obj2 = new SectionSix06("王显平", 30);           //调用有参构造方法2，传入参数name“王显平”和age“30”
+        SectionSix06 obj2 = new SectionSix06("王先生", 30);           //调用有参构造方法2，传入参数name"王先生"和age"30"
         obj2.introduce();
 
         IO.println("\n--- 测试3：返回当前对象 ---");

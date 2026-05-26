@@ -85,15 +85,15 @@ String 变量名 = "字符串内容";
 ### 📝 示例代码
 
 ```java
-String name = "王显平";
+String name = "王先生";
 String minnong = "锄禾日当午，汗滴禾下土。谁知盘中餐，粒粒皆辛苦";
 
 String a;
-a = "红显平";
+a = "红小姐";
 
 String b, c;
-b = "橙显平";
-c = "黄显平";
+b = "橙小姐";
+c = "黄小姐";
 ```
 
 #### 方式 2：利用构造方法实例化
@@ -107,7 +107,7 @@ String 变量名 = new String(参数);
 
 ```java
 // 使用字符串字面量实例化
-String d = new String("绿显平");
+String d = new String("绿小姐");
 
 // 使用已有字符串变量实例化
 String e = new String(d);
@@ -167,9 +167,9 @@ String g = new String(charArray2, 2, 3);  // 从索引 2 开始提取 3 个字�
 ### 📝 示例代码
 
 ```java
-String a = "我叫王显平";
+String a = "我叫王先生";
 String b = "刚满十八岁";
-String c = a + "，" + b;  // 结果为"我叫王显平，刚满十八岁"
+String c = a + "，" + b;  // 结果为"我叫王先生，刚满十八岁"
 
 String d = "家住在屎坑";
 String e = "我来做个自我介绍：";

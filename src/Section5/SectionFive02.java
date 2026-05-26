@@ -3,7 +3,7 @@ package Section5;
 public class SectionFive02 {
     public static void main(String[] args) {                                   //字符串的连接
         //连接字符串 符号 +
-        String a = "我叫王显平";
+        String a = "我叫王先生";
         String b = "刚满十八岁";
         String c = a + "，" + b;
         String d = "家住在屎坑";

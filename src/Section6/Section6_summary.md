@@ -540,7 +540,7 @@ public class SectionSix04 {
     String getInformation() {
         // 局部变量
         int id = 1;
-        String name = "王显平";
+        String name = "王先生";
         
         // 可以同时访问成员变量和局部变量
         return count + id + name;

@@ -1,3 +1,5 @@
+package FileExam;
+
 import java.util.Scanner;
 
 public class Main {

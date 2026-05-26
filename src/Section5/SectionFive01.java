@@ -9,18 +9,18 @@ public class SectionFive01 {
 
         //创建字符串
         //1.引用字符串常量
-        String name = "王显平";
+        String name = "王先生";
         String minnong = "锄禾日当午，汗滴禾下土。谁知盘中餐，粒粒皆辛苦";
 
         String a;
-        a = "红显平";
+        a = "红小姐";
 
         String b, c;
-        b = "橙显平";
-        c = "黄显平";
+        b = "橙小姐";
+        c = "黄小姐";
 
         //2.利用构造方法实例化
-        String d = new String("绿显平");
+        String d = new String("绿小姐");
         String e = new String(d);                                      //使用已有字符串变量实例化
         String e1 = e;                                                 //上一行代码等效（实参）
 

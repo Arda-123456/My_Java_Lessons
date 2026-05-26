@@ -6,7 +6,7 @@ import java.util.concurrent.ThreadLocalRandom;
 
 public class SectionNight03 {
     /**
-     * Random 类
+     * 9.3 Random 类
      * 
      * 在实际开发过程中随机数的应用很普遍，为此Java的java.util包中提供了一个随机数生成器Random类，通过实例化一个Random类的对象，就可以调用该类
      * 中生成随机数的方法。语法如下：

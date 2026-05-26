@@ -70,7 +70,7 @@ public class SectionSeven_5_2 {
      * src/
      * └── com/
      *     └── example/
-     *         ├── Main.java              package com.example;
+     *         ├── FileExam.Main.java              package com.example;
      *         ├── util/
      *         │   ├── StringUtils.java   package com.example.util;
      *         │   └── DateUtils.java     package com.example.util;

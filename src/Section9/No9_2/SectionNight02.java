@@ -1,7 +1,7 @@
 package Section9.No9_2;
 
 /**
- * Math 类
+ * 9.2 Math 类
  * 
  * Math类概述
  * 
