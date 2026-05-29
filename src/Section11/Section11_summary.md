@@ -779,11 +779,79 @@ java.lang.Object
 **教材原话**：
 > Swing 是单线程的，所有 GUI 操作都应该在事件分发线程（Event Dispatch Thread, EDT）上执行。
 
+**什么是 EDT？**
+
+EDT（Event Dispatch Thread，事件分发线程）是 Swing 用于处理所有 GUI 事件和组件更新的专用线程。Swing 采用**单线程模型**，所有与界面相关的操作都必须在 EDT 上执行，否则会导致线程安全问题。
+
+**为什么要使用 SwingUtilities.invokeLater()？**
+
+```java
+// ✅ 正确做法：在 EDT 线程中创建和操作 GUI
+SwingUtilities.invokeLater(() -> {
+    JFrame frame = new JFrame("示例窗口");
+    frame.setSize(400, 300);
+    frame.setVisible(true);
+});
+
+// ❌ 错误做法：在主线程直接创建 GUI
+public static void main(String[] args) {
+    JFrame frame = new JFrame("示例窗口");  // 可能导致界面异常
+    frame.setVisible(true);
+}
+```
+
+**invokeLater() 的优势**：
+
+| 方面 | 说明 |
+|------|------|
+| **线程安全** | 确保所有 GUI 操作在 EDT 中串行执行，避免多线程竞争 |
+| **界面稳定** | 防止界面渲染异常、组件闪烁、显示不完整等问题 |
+| **响应性** | 主线程可以快速结束，不会阻塞 GUI 的显示 |
+| **规范要求** | Oracle/Sun 官方推荐的 Swing 开发标准做法 |
+
+**不使用 invokeLater() 可能出现的问题**：
+
+- 界面显示不完整（窗口空白或部分组件不显示）
+- 偶发性崩溃（难以复现的 Bug）
+- 事件处理异常（按钮点击无响应等）
+- 组件状态不同步
+
+**EDT 工作流程**：
+
+```mermaid
+sequenceDiagram
+    participant Main as 主线程
+    participant EDT as EDT 线程
+    
+    Main->>Main: 程序启动 (main 方法)
+    Main->>EDT: SwingUtilities.invokeLater()
+    Note over EDT: 将任务提交到 EDT 队列
+    Main-->>Main: main() 结束
+    EDT->>EDT: 创建窗口
+    EDT->>EDT: 添加组件
+    EDT->>EDT: 显示界面
+    EDT->>EDT: 处理用户事件
+    Note over EDT: 持续监听并处理事件
+```
+
+**相关工具方法**：
+
+| 方法 | 说明 |
+|------|------|
+| `SwingUtilities.invokeLater(Runnable)` | 将任务异步提交到 EDT 队列，不阻塞当前线程 |
+| `SwingUtilities.invokeAndWait(Runnable)` | 将任务同步提交到 EDT 队列，阻塞当前线程直到任务完成 |
+| `SwingUtilities.isEventDispatchThread()` | 判断当前是否在 EDT 上执行 |
+
 **关键要点**：
-- 使用 `SwingUtilities.invokeLater()` 在 EDT 上创建 GUI
-- 不要在 EDT 上执行耗时操作（会阻塞界面）
-- 耗时操作应使用 `SwingWorker` 或独立线程
-- 使用 `SwingUtilities.isEventDispatchThread()` 判断是否在 EDT 上
+- ✅ 所有 GUI 的创建、更新和事件处理都必须在 EDT 上执行
+- ✅ 使用 `SwingUtilities.invokeLater()` 在 EDT 上创建 GUI
+- ✅ 使用 `SwingUtilities.isEventDispatchThread()` 判断当前线程
+- ❌ 不要在 EDT 上执行耗时操作（会阻塞界面，导致卡顿）
+- ❌ 耗时操作（如文件读取、网络请求）应使用 `SwingWorker` 或独立线程
+- ❌ 在非 EDT 线程中直接操作 Swing 组件会导致不可预知的错误
+
+**记忆口诀**：
+> "Swing 的 GUI 代码，全部放进 invokeLater"
 
 ### 适配器模式
 
