@@ -20,6 +20,32 @@ public class SectionEleven01 {
      * Swing是Java Foundation Classes(JFC)的一部分，用于构建图形用户界面(GUI)。Swing是在AWT(Abstract Window Toolkit)基础上
      * 发展而来的，提供了更丰富、更灵活的GUI组件。
      * <p>
+     * 线程问题
+     * <p>
+     * Swing组件必须在事件调度线程(Event Dispatch Thread, 简称EDT)上创建和更新，否则可能导致线程安全问题，如界面闪烁、组件显示异常、
+     * 数据不一致等不可预测的行为。因此，在Swing程序中，所有创建和更新Swing组件的代码都应该在事件调度线程上执行。
+     * <p>
+     * 可以使用SwingUtilities类的方法将代码放到EDT上执行：
+     * <p>
+     * 方法一：invokeLater()（最常用，异步执行，不阻塞当前线程）
+     * SwingUtilities.invokeLater(new Runnable() {
+     *     public void run() {
+     *         // 创建和更新Swing组件的代码
+     *     }
+     * });
+     * 或使用Lambda表达式简化：
+     * SwingUtilities.invokeLater(() -> {
+     *     // 创建和更新Swing组件的代码
+     * });
+     * 或使用方法引用（当构造方法中包含GUI创建代码时）：
+     * SwingUtilities.invokeLater(class_name::new);
+     * <p>
+     * 方法二：invokeAndWait()（同步执行，阻塞当前线程直到EDT执行完毕）
+     * SwingUtilities.invokeAndWait(() -> {
+     *     // 创建和更新Swing组件的代码
+     * });
+     * 注意：invokeAndWait() 不能在EDT内部调用，否则会死锁！
+     *
      * <p>
      * ==============================================================================
      * 11.1.1 Swing特点
