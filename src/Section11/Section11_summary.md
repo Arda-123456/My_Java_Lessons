@@ -6,6 +6,161 @@
 
 ---
 
+## ⚠️ Swing 编程重要规范
+
+> **在开始学习 Swing 之前，必须先了解以下核心规范。** 违反这些规范是 Swing 编程中最常见也最难以排查的 Bug 来源。
+
+### 1. 线程安全：EDT（事件分发线程）
+
+Swing 采用**单线程模型**，所有与界面相关的操作都必须在 EDT（Event Dispatch Thread，事件分发线程）上执行，否则会导致线程安全问题。
+
+**规范要求**：
+
+```java
+// ✅ 正确做法：在 EDT 线程中创建和操作 GUI
+SwingUtilities.invokeLater(() -> {
+    JFrame frame = new JFrame("示例窗口");
+    frame.setSize(400, 300);
+    frame.setVisible(true);
+});
+
+// ❌ 错误做法：在主线程直接创建 GUI
+public static void main(String[] args) {
+    JFrame frame = new JFrame("示例窗口");  // 可能导致界面异常
+    frame.setVisible(true);
+}
+```
+
+**不遵守 EDT 规范可能出现的问题**：
+
+| 问题 | 表现 |
+|------|------|
+| 界面显示不完整 | 窗口空白或部分组件不显示 |
+| 偶发性崩溃 | 难以复现的 Bug |
+| 事件处理异常 | 按钮点击无响应 |
+| 组件状态不同步 | 数据与界面不一致 |
+
+**EDT 工作流程**：
+
+```mermaid
+sequenceDiagram
+    participant Main as 主线程
+    participant EDT as EDT 线程
+
+    Main->>Main: 程序启动 (main 方法)
+    Main->>EDT: SwingUtilities.invokeLater()
+    Note over EDT: 将任务提交到 EDT 队列
+    Main-->>Main: main() 结束
+    EDT->>EDT: 创建窗口
+    EDT->>EDT: 添加组件
+    EDT->>EDT: 显示界面
+    EDT->>EDT: 处理用户事件
+    Note over EDT: 持续监听并处理事件
+```
+
+**EDT 相关工具方法**：
+
+| 方法 | 说明 |
+|------|------|
+| `SwingUtilities.invokeLater(Runnable)` | 将任务异步提交到 EDT 队列，不阻塞当前线程 |
+| `SwingUtilities.invokeAndWait(Runnable)` | 将任务同步提交到 EDT 队列，阻塞当前线程直到任务完成 |
+| `SwingUtilities.isEventDispatchThread()` | 判断当前是否在 EDT 上执行 |
+
+**EDT 规范速查**：
+
+- ✅ 所有 GUI 的创建、更新和事件处理都必须在 EDT 上执行
+- ✅ 使用 `SwingUtilities.invokeLater()` 在 EDT 上创建 GUI
+- ✅ 使用 `SwingUtilities.isEventDispatchThread()` 判断当前线程
+- ❌ 不要在 EDT 上执行耗时操作（会阻塞界面，导致卡顿）
+- ❌ 耗时操作（如文件读取、网络请求）应使用 `SwingWorker` 或独立线程
+- ❌ 在非 EDT 线程中直接操作 Swing 组件会导致不可预知的错误
+
+> **记忆口诀**："Swing 的 GUI 代码，全部放进 invokeLater"
+
+### 2. 内容面板（Content Pane）规范
+
+JFrame 不直接添加组件，而是添加到其**内容面板（Content Pane）**中。
+
+```java
+// ✅ 正确做法：通过 getContentPane() 获取内容面板
+Container container = frame.getContentPane();
+container.add(new JButton("按钮"));
+
+// ✅ 正确做法：JDK 5+ 的 add() 会自动转发到 ContentPane
+frame.add(new JButton("按钮"));
+
+// ❌ 错误做法：直接向 JFrame 添加组件（旧版本会抛出异常）
+// frame.getContentPane().add(...) 和 frame.add(...) 效果相同（JDK 5+）
+```
+
+**关键要点**：
+- JFrame 的 ContentPane 默认使用 **BorderLayout**
+- 设置布局时应操作 ContentPane：`frame.getContentPane().setLayout(new FlowLayout())`
+- 设置背景色时应操作 ContentPane：`frame.getContentPane().setBackground(Color.WHITE)`
+
+### 3. 组件创建与显示顺序
+
+```java
+// ✅ 正确顺序：先创建组件 → 设置属性 → 添加到容器 → 最后显示
+JFrame frame = new JFrame("示例");
+frame.setLayout(new FlowLayout());
+frame.add(new JButton("按钮"));
+frame.setSize(400, 300);
+frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+frame.setVisible(true);  // ← 最后才调用
+
+// ❌ 错误顺序：先显示再添加组件
+frame.setVisible(true);  // 先显示了
+frame.add(new JButton("按钮"));  // 后添加的组件可能不显示
+```
+
+**关键要点**：
+- `setVisible(true)` 应在所有组件添加完毕后调用
+- 若在显示后动态添加组件，需调用 `revalidate()` + `repaint()` 刷新界面
+- `setDefaultCloseOperation(EXIT_ON_CLOSE)` 必须设置，否则关闭窗口后程序不退出
+
+### 4. 事件监听器规范
+
+```java
+// ✅ 使用 Lambda 简化单方法监听器（JDK 8+）
+button.addActionListener(e -> System.out.println("点击了按钮"));
+
+// ✅ 使用适配器类避免实现所有方法
+frame.addWindowListener(new WindowAdapter() {
+    @Override
+    public void windowClosing(WindowEvent e) {
+        System.out.println("窗口关闭");
+    }
+});
+
+// ❌ 直接实现 WindowListener 必须重写全部 7 个方法
+frame.addWindowListener(new WindowListener() {
+    // 必须实现 7 个方法，即使只需要 windowClosing
+});
+```
+
+**适配器类速查**：
+
+| 适配器类 | 对应接口 | 方法数 | 说明 |
+|---------|---------|--------|------|
+| WindowAdapter | WindowListener | 7 | 窗体事件 |
+| KeyAdapter | KeyListener | 3 | 键盘事件 |
+| MouseAdapter | MouseListener + MouseMotionListener | 7 | 鼠标事件 |
+| FocusAdapter | FocusListener | 2 | 焦点事件 |
+
+### 5. 其他重要规范
+
+| 规范 | 说明 | 违反后果 |
+|------|------|----------|
+| JRadioButton 必须配合 ButtonGroup | 否则无法实现单选互斥 | 多个单选按钮可同时选中 |
+| JScrollPane 不直接 add 组件 | 使用构造方法或 setViewportView() | 组件不显示或滚动不生效 |
+| JPasswordField 使用 getPassword() | 返回 char[] 而非 String | getText() 已过时，存在安全风险 |
+| 密码数组使用后清零 | `Arrays.fill(arr, '\0')` | 内存中残留密码明文 |
+| JTextArea 设置自动换行 | `setLineWrap(true)` | 文本水平滚动，用户体验差 |
+| 避免使用 null 布局 | 使用布局管理器 | 窗口缩放时组件不跟随调整 |
+
+---
+
 ## 📚 章节结构
 
 ```
@@ -776,90 +931,34 @@ java.lang.Object
 
 ### EDT（事件分发线程）
 
-**教材原话**：
-> Swing 是单线程的，所有 GUI 操作都应该在事件分发线程（Event Dispatch Thread, EDT）上执行。
+> ⚠️ EDT 线程安全的详细规范和代码示例请参见文档开头的 **「Swing 编程重要规范 → 线程安全：EDT」** 部分。
 
-**什么是 EDT？**
+**核心回顾**：
 
-EDT（Event Dispatch Thread，事件分发线程）是 Swing 用于处理所有 GUI 事件和组件更新的专用线程。Swing 采用**单线程模型**，所有与界面相关的操作都必须在 EDT 上执行，否则会导致线程安全问题。
+Swing 采用单线程模型，所有 GUI 操作必须在 EDT 上执行。使用 `SwingUtilities.invokeLater()` 将 GUI 创建代码提交到 EDT，避免在主线程中直接操作 Swing 组件。耗时操作不应在 EDT 上执行，应使用 `SwingWorker` 或独立线程处理。
 
-**为什么要使用 SwingUtilities.invokeLater()？**
+**invokeLater() vs invokeAndWait()**：
 
-```java
-// ✅ 正确做法：在 EDT 线程中创建和操作 GUI
-SwingUtilities.invokeLater(() -> {
-    JFrame frame = new JFrame("示例窗口");
-    frame.setSize(400, 300);
-    frame.setVisible(true);
-});
+| 方法 | 阻塞行为 | 使用场景 |
+|------|----------|----------|
+| `invokeLater(Runnable)` | 异步，不阻塞 | GUI 创建和更新（**推荐**） |
+| `invokeAndWait(Runnable)` | 同步，阻塞 | 需要等待 GUI 操作完成后继续 |
+| `isEventDispatchThread()` | — | 检查当前是否在 EDT 上 |
 
-// ❌ 错误做法：在主线程直接创建 GUI
-public static void main(String[] args) {
-    JFrame frame = new JFrame("示例窗口");  // 可能导致界面异常
-    frame.setVisible(true);
-}
-```
-
-**invokeLater() 的优势**：
-
-| 方面 | 说明 |
-|------|------|
-| **线程安全** | 确保所有 GUI 操作在 EDT 中串行执行，避免多线程竞争 |
-| **界面稳定** | 防止界面渲染异常、组件闪烁、显示不完整等问题 |
-| **响应性** | 主线程可以快速结束，不会阻塞 GUI 的显示 |
-| **规范要求** | Oracle/Sun 官方推荐的 Swing 开发标准做法 |
-
-**不使用 invokeLater() 可能出现的问题**：
-
-- 界面显示不完整（窗口空白或部分组件不显示）
-- 偶发性崩溃（难以复现的 Bug）
-- 事件处理异常（按钮点击无响应等）
-- 组件状态不同步
-
-**EDT 工作流程**：
-
-```mermaid
-sequenceDiagram
-    participant Main as 主线程
-    participant EDT as EDT 线程
-    
-    Main->>Main: 程序启动 (main 方法)
-    Main->>EDT: SwingUtilities.invokeLater()
-    Note over EDT: 将任务提交到 EDT 队列
-    Main-->>Main: main() 结束
-    EDT->>EDT: 创建窗口
-    EDT->>EDT: 添加组件
-    EDT->>EDT: 显示界面
-    EDT->>EDT: 处理用户事件
-    Note over EDT: 持续监听并处理事件
-```
-
-**相关工具方法**：
-
-| 方法 | 说明 |
-|------|------|
-| `SwingUtilities.invokeLater(Runnable)` | 将任务异步提交到 EDT 队列，不阻塞当前线程 |
-| `SwingUtilities.invokeAndWait(Runnable)` | 将任务同步提交到 EDT 队列，阻塞当前线程直到任务完成 |
-| `SwingUtilities.isEventDispatchThread()` | 判断当前是否在 EDT 上执行 |
-
-**关键要点**：
-- ✅ 所有 GUI 的创建、更新和事件处理都必须在 EDT 上执行
-- ✅ 使用 `SwingUtilities.invokeLater()` 在 EDT 上创建 GUI
-- ✅ 使用 `SwingUtilities.isEventDispatchThread()` 判断当前线程
-- ❌ 不要在 EDT 上执行耗时操作（会阻塞界面，导致卡顿）
-- ❌ 耗时操作（如文件读取、网络请求）应使用 `SwingWorker` 或独立线程
-- ❌ 在非 EDT 线程中直接操作 Swing 组件会导致不可预知的错误
-
-**记忆口诀**：
-> "Swing 的 GUI 代码，全部放进 invokeLater"
+> ⚠️ `invokeAndWait()` 不能在 EDT 内部调用，否则会造成死锁。
 
 ### 适配器模式
 
-Swing 事件处理中大量使用了适配器模式：
-- `WindowAdapter` 实现 `WindowListener`（7 个方法）
-- `KeyAdapter` 实现 `KeyListener`（3 个方法）
-- `MouseAdapter` 实现 `MouseListener` + `MouseMotionListener`（7 个方法）
-- `FocusAdapter` 实现 `FocusListener`（2 个方法）
+> 适配器类的详细规范请参见文档开头的 **「Swing 编程重要规范 → 事件监听器规范」** 部分。
+
+Swing 事件处理中大量使用了适配器模式，将接口的空实现封装为抽象类，开发者只需重写需要的方法：
+
+| 适配器类 | 对应接口 | 方法数 |
+|---------|---------|--------|
+| WindowAdapter | WindowListener | 7 |
+| KeyAdapter | KeyListener | 3 |
+| MouseAdapter | MouseListener + MouseMotionListener | 7 |
+| FocusAdapter | FocusListener | 2 |
 
 ---
 
@@ -935,6 +1034,10 @@ Swing 事件处理中大量使用了适配器模式：
 └── 难点解答（11.10）
     ├── Swing组件的层级关系
     └── 布局的使用
+│
+└── 小结及补充（11.11）
+    ├── EDT事件分发线程
+    └── 适配器模式
 ```
 
 ---
@@ -964,7 +1067,7 @@ Swing 事件处理中大量使用了适配器模式：
 | 窗体事件（WindowListener） | ⭐⭐⭐ | 中 | 中 | P2 |
 | JDialog 对话框 | ⭐⭐⭐ | 中 | 中 | P2 |
 | Swing 组件层级关系 | ⭐⭐⭐ | 中 | 低 | P2 |
-| EDT 事件分发线程 | ⭐⭐⭐ | 低 | 高 | P2 |
+| EDT 事件分发线程 | ⭐⭐⭐⭐⭐ | 中 | 高 | P0 |
 
 ### 常见面试题
 
@@ -1008,14 +1111,15 @@ Swing 事件处理中大量使用了适配器模式：
 
 ### 学习顺序
 
-1. **先学 Swing 概述** → 理解 Swing 的特点和组件分类
-2. **学习 JFrame 窗体** → 掌握窗口创建、配置和显示
-3. **学习布局管理器** → 掌握 FlowLayout、BorderLayout、GridLayout
-4. **学习 JPanel 面板** → 掌握面板嵌套和布局组合
-5. **学习基本组件** → JLabel、JButton、JTextField、JTextArea
-6. **学习选择组件** → JRadioButton、JCheckBox、JComboBox、JList
-7. **学习事件监听器** → 掌握 ActionListener、KeyListener、MouseListener
-8. **学习难点解答** → 理解组件层级关系和布局使用技巧
+1. **先阅读 Swing 编程重要规范** → 掌握线程安全（EDT）等核心规范
+2. **学习 Swing 概述** → 理解 Swing 的特点和组件分类
+3. **学习 JFrame 窗体** → 掌握窗口创建、配置和显示
+4. **学习布局管理器** → 掌握 FlowLayout、BorderLayout、GridLayout
+5. **学习 JPanel 面板** → 掌握面板嵌套和布局组合
+6. **学习基本组件** → JLabel、JButton、JTextField、JTextArea
+7. **学习选择组件** → JRadioButton、JCheckBox、JComboBox、JList
+8. **学习事件监听器** → 掌握 ActionListener、KeyListener、MouseListener
+9. **学习难点解答** → 理解组件层级关系和布局使用技巧
 
 ### 实践建议
 
@@ -1072,23 +1176,45 @@ d:\project\java_project\src\Section11\
 ```
 Section11/
 ├── No11_1/
-│   └── SectionEleven01.java     # Swing概述
+│   ├── SectionEleven01.java     # Swing概述
+│   └── JFrameTest.java          # JFrame基础示例
 ├── No11_2/
-│   └── SectionEleven02.java     # 常用窗体
+│   ├── SectionEleven02.java     # 常用窗体
+│   └── MyDialog.java            # 自定义模态对话框
 ├── No11_3/
-│   └── SectionEleven03.java     # 常用布局管理器
+│   ├── SectionEleven03.java     # 常用布局管理器
+│   ├── FlowLayoutPosition.java  # FlowLayout示例
+│   ├── BorderLayoutPosition.java # BorderLayout示例
+│   └── GridLayoutPosition.java  # GridLayout示例
 ├── No11_4/
-│   └── SectionEleven04.java     # 常用面板
+│   ├── SectionEleven04.java     # 常用面板
+│   ├── JPanelTest.java          # JPanel嵌套面板示例
+│   └── JScrollPaneTest.java     # JScrollPane滚动面板示例
 ├── No11_5/
-│   └── SectionEleven05.java     # JLabel标签与图标
+│   ├── SectionEleven05.java     # JLabel标签与图标
+│   └── MyImageIcon.java         # ImageIcon图标示例
 ├── No11_6/
-│   └── SectionEleven06.java     # 文本组件
+│   ├── SectionEleven06.java     # 文本组件
+│   ├── JTextFileTest.java       # JTextField示例（匿名内部类）
+│   ├── JTextFileTest_Lambda.java # JTextField示例（Lambda）
+│   ├── JPassWordTest.java       # JPasswordField登录表单示例
+│   └── JTextAreaTest.java       # JTextArea文本域示例
 ├── No11_7/
-│   └── SectionEleven07.java     # 按钮组件
+│   ├── SectionEleven07.java     # 按钮组件
+│   ├── JButtonTest.java         # JButton按钮样式示例
+│   ├── RadioButtonTest.java     # JRadioButton单选按钮示例
+│   └── CheckBoxTest.java        # JCheckBox复选框示例
 ├── No11_8/
-│   └── SectionEleven08.java     # 列表组件
+│   ├── SectionEleven08.java     # 列表组件
+│   ├── JComboBoxTest.java       # JComboBox下拉列表示例
+│   └── JListTest.java           # JList列表示例
 ├── No11_9/
-│   └── SectionEleven09.java     # 事件监听器
+│   ├── SectionEleven09.java     # 事件监听器
+│   ├── SimpleEvent.java         # 简单按钮事件示例
+│   ├── KeyBoard_Example.java    # 虚拟键盘示例
+│   ├── MouseOper_Example.java   # 鼠标事件示例
+│   └── WindowListener_Example.java # 窗体事件示例
+├── Section11_TestCollection.java # 综合测试集（JTabbedPane）
 ├── Section11_summary.md         # 知识总结
 └── readme.txt                   # 章节大纲
 ```
@@ -1136,7 +1262,7 @@ java -cp out/production/java_project Section11.No11_9.SectionEleven09
 
 ---
 
-**📝 最后更新**：2026-05-27  
+**📝 最后更新**：2026-05-31  
 **✏️ 作者**：教学示例  
 **📚 适用**：Java 初学者，第十一章用户界面与Swing程序设计完整总结  
 **🎓 目标**：掌握 Swing 图形用户界面程序设计，熟练使用常用组件和事件监听器构建交互式应用
