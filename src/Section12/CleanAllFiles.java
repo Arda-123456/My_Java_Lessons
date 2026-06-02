@@ -1,7 +1,6 @@
 package Section12;
 
 import java.io.File;
-import java.io.IOException;
 
 /**
  * 一键清空测试文件夹
