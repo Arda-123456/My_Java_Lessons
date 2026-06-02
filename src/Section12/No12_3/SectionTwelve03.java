@@ -1,5 +1,8 @@
 package Section12.No12_3;
 
+import java.io.File;
+import java.io.IOException;
+
 public class SectionTwelve03 {
     /**
      * 12.3 File类
@@ -122,4 +125,196 @@ public class SectionTwelve03 {
      * - NIO.2的Files类支持更多选项参数（如StandardCopyOption、StandardOpenOption）
      * - 新代码推荐使用NIO.2，但了解File类仍有必要（大量现有代码使用File）
      */
+
+    // 本章节所有文件/目录操作的测试目录
+    static final String TEST_DIR = "D:\\project\\java_project\\src\\Section12\\TestRunningFiles";
+
+    public static void main(String[] args) throws IOException {
+        // ======================================================================
+        // 示例1：创建File对象的三种方式（12.3.1）
+        // ======================================================================
+        System.out.println("===== 示例1：创建File对象的三种方式 =====");
+
+        // 方式一：File(String pathname)
+        //   直接传入完整路径字符串，可以是绝对路径也可以是相对路径
+        File f1 = new File(TEST_DIR + "\\demo.txt");
+        System.out.println("方式一 pathname: " + f1.getPath());
+
+        // 方式二：File(String parent, String child)
+        //   父目录路径 + 文件名分开写，拼接更清晰，不容易出错
+        File f2 = new File(TEST_DIR, "demo.txt");
+        System.out.println("方式二 parent+child: " + f2.getPath());
+
+        // 方式三：File(File parent, String child)
+        //   先用父目录创建 File 对象，再拼接子文件名
+        //   适合需要对父目录做额外操作的场景（如检查父目录是否存在）
+        File parentDir = new File(TEST_DIR);
+        File f3 = new File(parentDir, "demo.txt");
+        System.out.println("方式三 File+child: " + f3.getPath());
+
+        // 路径相关方法对比
+        System.out.println("\n--- 路径相关方法对比 ---");
+        System.out.println("getPath()          : " + f1.getPath());           // 构造时传入的原始路径
+        System.out.println("getAbsolutePath()  : " + f1.getAbsolutePath());   // 完整的绝对路径
+        System.out.println("getParent()        : " + f1.getParent());         // 父目录路径
+        System.out.println("getName()          : " + f1.getName());           // 文件/目录名称
+
+        // 拓展：相对路径 vs 绝对路径
+        File relative = new File("src/Section12/TestRunningFiles/demo.txt");  // 相对路径（相对于程序运行目录）
+        File absolute = new File(TEST_DIR, "demo.txt");                        // 绝对路径（从盘符开始）
+        System.out.println("\n相对路径: " + relative.getPath());
+        System.out.println("绝对路径: " + absolute.getAbsolutePath());
+        System.out.println("isAbsolute(): relative=" + relative.isAbsolute()
+                + ", absolute=" + absolute.isAbsolute());
+        // 注意：相对路径的最终位置取决于程序从哪个目录启动（如IDE的工作目录），容易出问题
+        //       实际开发中建议使用绝对路径，避免歧义
+
+        // ======================================================================
+        // 示例2：文件操作（12.3.2）
+        // ======================================================================
+        System.out.println("\n===== 示例2：文件操作 =====");
+
+        File testFile = new File(TEST_DIR, "test_file.txt");
+
+        // --- 创建文件 ---
+        // createNewFile()：文件不存在时创建，返回 true；已存在则返回 false
+        // 注意：如果父目录（TestRunningFiles）不存在，会抛出 IOException
+        if (testFile.createNewFile()) {
+            System.out.println("文件创建成功：" + testFile.getName());
+        } else {
+            System.out.println("文件已存在：" + testFile.getName());
+        }
+
+        // --- 获取文件信息 ---
+        System.out.println("\n--- 文件信息 ---");
+        System.out.println("exists()        : " + testFile.exists());          // 文件是否存在
+        System.out.println("isFile()        : " + testFile.isFile());          // 是否为文件（而非目录）
+        System.out.println("isDirectory()   : " + testFile.isDirectory());     // 是否为目录
+        System.out.println("isHidden()      : " + testFile.isHidden());        // 是否隐藏文件
+        System.out.println("canRead()       : " + testFile.canRead());         // 是否可读
+        System.out.println("canWrite()      : " + testFile.canWrite());        // 是否可写
+        System.out.println("canExecute()    : " + testFile.canExecute());      // 是否可执行
+        System.out.println("length()        : " + testFile.length() + " 字节");  // 文件大小（字节）
+        System.out.println("lastModified()  : " + testFile.lastModified());    // 最后修改时间（毫秒时间戳）
+        // lastModified() 返回的是从 1970-01-01 00:00:00 UTC 到现在的毫秒数
+        // 如需转换为可读格式，可使用 SimpleDateFormat（书本写法）或 java.time（现代写法，见 FileTest.java）
+
+        // --- 删除文件 ---
+        // delete()：删除成功返回 true，失败返回 false
+        //   失败原因可能是：文件不存在、文件被占用、权限不足等
+        if (testFile.delete()) {
+            System.out.println("\n文件删除成功：" + testFile.getName());
+        } else {
+            System.out.println("\n文件删除失败：" + testFile.getName());
+        }
+
+        // ======================================================================
+        // 示例3：目录操作（12.3.3）
+        // ======================================================================
+        System.out.println("\n===== 示例3：目录操作 =====");
+
+        // --- 创建目录 ---
+        // mkdir()：创建单级目录，要求父目录已存在，否则返回 false
+        File singleDir = new File(TEST_DIR, "SingleDir");
+        if (singleDir.mkdir()) {
+            System.out.println("mkdir() 创建单级目录成功：" + singleDir.getName());
+        } else {
+            System.out.println("mkdir() 失败（已存在或父目录不存在）：" + singleDir.getName());
+        }
+
+        // mkdirs()：创建多级目录，自动创建所有不存在的父目录
+        //   例如创建 a/b/c，如果 a 和 b 都不存在，mkdirs() 会一并创建
+        File multiDir = new File(TEST_DIR, "Level1\\Level2\\Level3");
+        if (multiDir.mkdirs()) {
+            System.out.println("mkdirs() 创建多级目录成功：" + multiDir.getPath());
+        } else {
+            System.out.println("mkdirs() 失败（已存在）：" + multiDir.getPath());
+        }
+
+        // --- 列出目录内容 ---
+        // list()：返回子项名称字符串数组；listFiles()：返回子项 File 对象数组
+        // 注意：如果 File 不代表目录或目录不存在，这两个方法返回 null，必须判空！
+        File dir = new File(TEST_DIR);
+        System.out.println("\n--- list() 列出目录名称 ---");
+        String[] names = dir.list();
+        if (names != null) {
+            for (String name : names) {
+                System.out.println("  " + name);
+            }
+            System.out.println("共 " + names.length + " 项");
+        }
+
+        // listFiles() 返回 File 对象，可以进一步调用 isFile()/isDirectory() 判断类型
+        System.out.println("\n--- listFiles() 列出详细信息 ---");
+        File[] items = dir.listFiles();
+        if (items != null) {
+            for (File item : items) {
+                String type = item.isDirectory() ? "[目录]" : "[文件]";
+                System.out.println("  " + type + " " + item.getName());
+            }
+        }
+
+        // listFiles(FileFilter)：使用过滤器只列出符合条件的项
+        // FileFilter 是函数式接口，可以用 Lambda 表达式简化
+        // 下面只列出目录（过滤掉文件）
+        System.out.println("\n--- listFiles(FileFilter) 只列出目录 ---");
+        File[] onlyDirs = dir.listFiles(File::isDirectory);       // 方法引用，等价于 f -> f.isDirectory()
+        if (onlyDirs != null) {
+            for (File d : onlyDirs) {
+                System.out.println("  [目录] " + d.getName());
+            }
+        }
+
+        // --- 磁盘空间信息 ---
+        // 这些方法作用于磁盘分区（根目录），而非普通文件夹
+        System.out.println("\n--- 磁盘空间信息 ---");
+        File drive = new File("C:\\");
+        long totalGB = drive.getTotalSpace() / (1024 * 1024 * 1024);        // 总空间（GB）
+        long freeGB = drive.getFreeSpace() / (1024 * 1024 * 1024);          // 未分配空间（GB）
+        long usableGB = drive.getUsableSpace() / (1024 * 1024 * 1024);      // 可用空间（GB）
+        System.out.println("C盘总空间：" + totalGB + " GB");
+        System.out.println("C盘未分配：" + freeGB + " GB");
+        System.out.println("C盘可用：" + usableGB + " GB");
+
+        // --- 删除目录 ---
+        // delete() 只能删除空目录，非空目录需要先递归删除其中所有内容
+        singleDir.delete();     // 空目录，可以直接删除
+
+        // 递归删除多级目录：从最深层开始，逐层往上删
+        deleteRecursively(new File(TEST_DIR, "Level1"));
+        System.out.println("\n多级目录 Level1/Level2/Level3 已递归删除");
+
+        // ======================================================================
+        // 示例4：列出系统根目录（静态方法）
+        // ======================================================================
+        System.out.println("\n===== 示例4：系统根目录 =====");
+        // File.listRoots() 是静态方法，列出系统中所有可用的文件系统根目录
+        //   Windows 下通常是 C:\、D:\ 等盘符
+        //   Linux/macOS 下通常只有 /
+        File[] roots = File.listRoots();
+        for (File root : roots) {
+            System.out.println("  " + root.getPath());
+        }
+    }
+
+    /**
+     * 递归删除目录及其所有内容
+     * <p>
+     * 原理：delete() 只能删除空目录，所以需要先递归删除目录中的所有文件和子目录，
+     * 最后再删除目录本身。
+     * <p>
+     * 拓展：NIO.2 提供了更简洁的方式（Java 7+）：
+     * Files.walkFileTree(path, new SimpleFileVisitor<>() { ... });
+     */
+    static void deleteRecursively(File file) {
+        if (file.isDirectory()) {
+            File[] children = file.listFiles();
+            if (children != null) {
+                for (File child : children) {
+                    deleteRecursively(child);    // 递归删除子项
+                }
+            }
+        }
+        file.delete();                           // 删除文件或空目录
+    }
 }

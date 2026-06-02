@@ -6,6 +6,96 @@
 
 ---
 
+## ⚠️ 泛型与集合编程重要规范
+
+> **在开始学习泛型与集合之前，必须先了解以下核心规范。** 违反这些规范是初学者最常见的错误来源。
+
+### 1. 遍历时修改集合：ConcurrentModificationException
+
+在使用 Iterator 或增强 for 循环遍历集合时，直接调用集合的 `add()`/`remove()` 方法会抛出 `ConcurrentModificationException`。
+
+**规范要求**：
+
+```java
+List<String> list = new ArrayList<>(Arrays.asList("A", "B", "C"));
+
+// ❌ 错误做法：增强 for 循环中直接删除
+for (String s : list) {
+    if (s.equals("B")) {
+        list.remove(s);    // 抛出 ConcurrentModificationException！
+    }
+}
+
+// ✅ 正确做法：使用 Iterator 的 remove() 方法
+Iterator<String> it = list.iterator();
+while (it.hasNext()) {
+    if (it.next().equals("B")) {
+        it.remove();       // Iterator 的 remove() 是安全的
+    }
+}
+
+// ✅ 最佳做法：使用 removeIf()（Java 8+）
+list.removeIf(s -> s.equals("B"));
+```
+
+### 2. hashCode() 与 equals() 必须同时重写
+
+当自定义类需要存入 HashSet 或作为 HashMap 的键时，**必须同时重写** `hashCode()` 和 `equals()`。
+
+```java
+public class Student {
+    private String name;
+    private int age;
+
+    // ✅ 必须同时重写 equals() 和 hashCode()
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Student s)) return false;
+        return age == s.age && Objects.equals(name, s.name);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(name, age);
+    }
+}
+```
+
+| 只重写其中一个 | 后果 |
+|-------------------|------|
+| 只重写 equals() | 两个相等对象可能存储在不同的哈希桶中，HashSet 无法正确去重 |
+| 只重写 hashCode() | 两个哈希值相同的对象可能被判断为不相等 |
+
+> **规则**：`equals()` 返回 true 的两个对象，`hashCode()` 必须返回相同的值。
+
+### 3. 泛型擦除
+
+Java 泛型是**编译期检查**，运行时会被擦除为原始类型（Raw Type），这意味着泛型信息在运行时不存在。
+
+```java
+List<String> strList = new ArrayList<>();
+List<Integer> intList = new ArrayList<>();
+
+// 运行时类型相同！
+System.out.println(strList.getClass() == intList.getClass());  // true
+
+// ❌ 错误理解：以为运行时能获取泛型类型
+// if (obj instanceof List<String>) { ... }   // 编译错误！不能检查泛型类型
+```
+
+### 4. 其他重要规范
+
+| 规范 | 说明 | 违反后果 |
+|------|------|----------|
+| 始终使用泛型 | `List<String>` 而非 `List` | 类型不安全，运行时 ClassCastException |
+| ArrayList vs LinkedList | 随机访问用 ArrayList，频繁插入删除用 LinkedList | 性能差 |
+| HashMap 的 key 不可变 | 最好用 String/Integer 等不可变类做 key | 找不到已存入的值 |
+| Arrays.asList() 返回固定大小列表 | 不能调用 add()/remove() | UnsupportedOperationException |
+| TreeMap 不允许 null 键 | HashMap 允许一个 null 键，TreeMap 不允许 | NullPointerException |
+
+---
+
 ## 📚 章节结构
 
 ```

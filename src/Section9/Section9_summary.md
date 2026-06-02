@@ -6,6 +6,80 @@
 
 ---
 
+## ⚠️ 常用类编程重要规范
+
+> **在开始学习常用类之前，必须先了解以下核心规范。** 违反这些规范是初学者最常犯的错误。
+
+### 1. 自动装箱/拆箱的 NullPointerException 陷阱
+
+自动拆箱时，如果包装类对象为 null，会抛出 NullPointerException，且错误不明显、难以排查。
+
+**规范要求**：
+
+```java
+// ❌ 危险做法：未检查 null 就自动拆箱
+Integer num = getNumberFromSomewhere();  // 可能返回 null
+int value = num;                          // 如果 num 是 null，这里抛 NPE！
+
+// ✅ 正确做法：拆箱前检查 null
+Integer num = getNumberFromSomewhere();
+if (num != null) {
+    int value = num;
+}
+// 或使用默认值
+int value = (num != null) ? num : 0;
+```
+
+**常见陷阱场景**：
+```java
+// 陷阱：包装类比较时用 == 而非 equals()
+Integer a = 128;
+Integer b = 128;
+System.out.println(a == b);       // false！超出缓存范围（-128~127），不是同一对象
+System.out.println(a.equals(b));  // true！内容相同
+```
+
+### 2. SimpleDateFormat 线程安全问题
+
+SimpleDateFormat 不是线程安全的，在多线程环境下共享同一实例会导致格式化错误或抛出异常。
+
+```java
+// ❌ 错误做法：多线程共享 SimpleDateFormat
+static SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+// 多线程同时调用 sdf.format() 或 sdf.parse() 会出错！
+
+// ✅ 正确做法：每次使用创建新实例（单线程）
+SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+String result = sdf.format(new Date());
+
+// ✅ 最佳做法：使用 Java 8+ 的 DateTimeFormatter（线程安全）
+DateTimeFormatter dtf = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+String result = dtf.format(LocalDate.now());
+```
+
+### 3. 包装类构造方法已过时（Java 9+）
+
+```java
+// ❌ 已过时：使用 new 创建包装类对象
+Integer i = new Integer(10);       // @Deprecated(since="9")
+Integer j = new Integer("10");     // @Deprecated(since="9")
+
+// ✅ 正确做法：使用 valueOf() 或自动装箱
+Integer i = Integer.valueOf(10);   // 利用缓存（-128~127 范围内复用对象）
+Integer j = 10;                     // 自动装箱（编译器自动调用 valueOf()）
+```
+
+### 4. 其他重要规范
+
+| 规范 | 说明 | 违反后果 |
+|------|------|----------|
+| 包装类比较用 equals() | `a.equals(b)` 而非 `a == b` | 逻辑错误（缓存范围外不相等） |
+| Math.random() 范围 | 返回 [0.0, 1.0)，不包含 1.0 | 随机数范围错误 |
+| Date 类已过时 | 推荐使用 java.time 包（Java 8+） | 代码风格老旧、线程不安全 |
+| 枚举用 == 比较 | 枚举单例，用 == 比 equals() 更安全 | 无后果，但 == 性能更好 |
+
+---
+
 ## 📚 章节结构
 
 ```

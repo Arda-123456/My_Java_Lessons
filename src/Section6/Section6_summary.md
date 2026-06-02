@@ -6,6 +6,95 @@
 
 ---
 
+## ⚠️ 面向对象编程重要规范
+
+> **在开始学习 OOP 之前，必须先了解以下核心规范。** 这些规范是贯穿全书的基本原则，后续所有章节的代码都依赖这些规范。
+
+### 1. 封装原则：访问修饰符的最佳实践
+
+封装是面向对象的三大特性之一，核心思想是“隐藏内部实现细节，只暴露必要的接口”。
+
+**规范要求**：
+
+```java
+// ✅ 正确做法：成员变量私有，通过 getter/setter 访问
+public class Student {
+    private String name;          // 私有成员变量
+    private int age;
+
+    public String getName() { return name; }       // 公开的 getter
+    public void setName(String name) { this.name = name; }  // 公开的 setter
+}
+
+// ❌ 错误做法：成员变量直接公开（破坏封装性）
+public class Student {
+    public String name;    // 任何地方都能直接修改，无法控制数据合法性
+    public int age;
+}
+```
+
+**访问修饰符选择原则**：
+
+| 修饰符 | 适用范围 | 使用场景 |
+|--------|----------|----------|
+| `private` | 成员变量、私有方法 | 默认首选，隐藏内部实现 |
+| `protected` | 子类需要访问的成员 | 仅当子类确实需要访问时 |
+| `public` | 对外接口（方法） | 只暴露必要的操作方法 |
+
+### 2. static 与实例成员的区别
+
+`static` 成员属于类本身，实例成员属于每个对象。混淆两者是初学者常见的错误。
+
+```java
+public class Counter {
+    static int totalCount = 0;     // 静态变量：所有对象共享
+    int myCount = 0;               // 实例变量：每个对象独立
+
+    static void staticMethod() {
+        System.out.println(totalCount);   // ✅ 静态方法可以访问静态成员
+        // System.out.println(myCount);   // ❌ 静态方法不能访问实例成员！
+    }
+}
+```
+
+| 特性 | 静态成员（static） | 实例成员（非 static） |
+|------|-------------------|---------------------|
+| 归属 | 属于类 | 属于对象 |
+| 内存 | 只有一份，所有对象共享 | 每个对象独立一份 |
+| 访问 | 通过 `类名.成员名` | 通过 `对象.成员名` |
+| 生命周期 | 类加载时创建，程序结束时销毁 | 对象创建时创建，GC 回收时销毁 |
+
+### 3. finalize() 已弃用（JDK 25）
+
+> ⚠️ `finalize()` 方法从 JDK 9 起被标记为过时，JDK 18 起被标记为 `@Deprecated(forRemoval=true)`（计划在未来版本中移除）。不应在任何新代码中使用 `finalize()`。
+
+**替代方案**：
+
+```java
+// ✅ 正确做法：使用 try-with-resources + AutoCloseable 接口
+public class MyResource implements AutoCloseable {
+    @Override
+    public void close() {
+        // 释放资源
+    }
+}
+
+try (MyResource resource = new MyResource()) {
+    // 使用资源
+} // 自动调用 close()，即使发生异常也会关闭
+```
+
+### 4. 其他重要规范
+
+| 规范 | 说明 | 违反后果 |
+|------|------|----------|
+| `this` 区分同名变量 | 构造方法/方法参数与成员变量同名时，必须用 `this.` 区分 | 变量赋值错误 |
+| 不要在构造方法中调用可变方法 | 构造方法中调用的方法可能被子类重写 | 对象状态不一致 |
+| 对象置 null 帮助 GC | 不再使用的对象可以置为 null | 内存泄漏（仅在某些场景） |
+| 一个文件一个 public 类 | Java 要求每个 .java 文件最多一个 public 类 | 编译错误 |
+
+---
+
 ## 📚 章节结构
 
 ```

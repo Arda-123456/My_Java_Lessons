@@ -6,6 +6,87 @@
 
 ---
 
+## ⚠️ 字符串编程重要规范
+
+> **在开始学习字符串之前，必须先了解以下核心规范。** 字符串是初学者踩坑最多的章节之一，违反这些规范是导致 Bug 的最常见原因。
+
+### 1. == 与 equals() 的区别
+
+字符串比较是 Java 初学者最常犯的错误。`==` 比较的是**引用地址**（是否同一个对象），`equals()` 比较的是**内容值**（是否相等）。
+
+**规范要求**：
+
+```java
+String a = "hello";
+String b = "hello";
+String c = new String("hello");
+
+// ❌ 错误做法：用 == 比较字符串内容
+if (a == c) { ... }        // false！a 和 c 是不同的对象
+
+// ✅ 正确做法：用 equals() 比较字符串内容
+if (a.equals(c)) { ... }   // true！内容相同
+
+// ⚠️ 字面量之间的 == 可能返回 true（字符串池复用）
+if (a == b) { ... }        // true！但这只是巧合，不要依赖它
+```
+
+**字符串池（String Pool）原理**：
+
+| 创建方式 | 存储位置 | == 比较结果 |
+|----------|----------|----------------|
+| `String s = "abc"` | 字符串池 | 相同内容的字面量复用同一对象 |
+| `String s = new String("abc")` | 堆内存 | 每次都创建新对象，== 不相等 |
+
+> **记忆口诀**：“字符串比较用 equals，永远不要用 ==”
+
+### 2. 字符串的不可变性
+
+String 对象一旦创建就**不可修改**，任何看似修改的操作（如 `concat()`、`replace()`、`toUpperCase()`）都会返回一个**新的 String 对象**，原对象不变。
+
+```java
+String s = "hello";
+s.toUpperCase();              // 返回新字符串 "HELLO"，但 s 仍然是 "hello"
+System.out.println(s);         // 输出 "hello"（不是 "HELLO"！）
+
+// ✅ 正确做法：接收返回值
+s = s.toUpperCase();           // 现在 s 才是 "HELLO"
+```
+
+### 3. 字符串拼接的性能
+
+| 拼接方式 | 底层实现 | 适用场景 |
+|----------|----------|----------|
+| `+` 运算符 | 编译时优化为 StringBuilder | 少量拼接（编译器优化） |
+| `StringBuilder` | 可变字符序列，非线程安全 | 大量拼接（推荐，性能最好） |
+| `StringBuffer` | 可变字符序列，线程安全 | 多线程大量拼接（性能略低于 StringBuilder） |
+
+```java
+// ❌ 错误做法：在循环中用 + 拼接（每次创建新对象，性能差）
+String result = "";
+for (int i = 0; i < 1000; i++) {
+    result += i;    // 每次循环都创建新的 String 对象！
+}
+
+// ✅ 正确做法：使用 StringBuilder
+StringBuilder sb = new StringBuilder();
+for (int i = 0; i < 1000; i++) {
+    sb.append(i);   // 在原对象上追加，不创建新对象
+}
+String result = sb.toString();
+```
+
+### 4. 其他重要规范
+
+| 规范 | 说明 | 违反后果 |
+|------|------|----------|
+| `equals()` 前检查 null | `str != null && str.equals("abc")` 或 `"abc".equals(str)` | NullPointerException |
+| `split()` 参数是正则 | 特殊字符需转义：`split("\\.")` | 分割结果不符合预期 |
+| `substring()` 索引从0开始 | `substring(0, 3)` 取前3个字符 | IndexOutOfBoundsException |
+| 不要用 `== ""` 判断空串 | 应使用 `isEmpty()` 或 `isBlank()` | 逻辑错误 |
+
+---
+
 ## 📚 章节结构
 
 ```
