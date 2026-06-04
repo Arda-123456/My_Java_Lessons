@@ -3,9 +3,3 @@
 /bin/
 src/FileExam/
 *.class
-
-# VSCode Java 扩展自动生成的文件（Eclipse JDT 项目文件）
-.classpath
-.project
-.settings/
-.factorypath
