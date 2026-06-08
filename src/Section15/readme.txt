@@ -11,4 +11,9 @@
 15.4.2图像缩放
 15.5难点解答
 15.5.1大部分方法需要重写
+AWT画图功能理最常用的类是Graphics类，而绘制组件的Graphics对象是由Java虚拟机创建的，这就导致开发者想要在组件中绘图只能通过重写paint()方法实现。不
+止paint()方法，update()方法、repaint()方法都只能通过重写更改逻辑。
 15.2.2AWT与Swing组件的区别
+AWT与Swing都是Java JDK中自带的图像开发框架，Swing实际上是在AWT的基础上扩展出来的，所以Swing比AWT更实用、兼容性更强，但AWT比Swing更细致，更贴
+近底层。AWT的绘图功能是Swing所不具备的，开发者可用使用AWT的绘图功能让Swing程序界面变得更加丰富多彩。
+15.6小结及补充

@@ -6,30 +6,30 @@ import java.sql.SQLException;
 
 /**
  * 数据库连接工具类
- *
+ * <p>
  * 本类封装了连接远程 MySQL 数据库的逻辑，演示了 JDBC 连接数据库的前两步：
- *   1. 加载并注册 JDBC 驱动程序（Class.forName）
- *   2. 创建数据库连接（DriverManager.getConnection）
- *
+ * 1. 加载并注册 JDBC 驱动程序（Class.forName）
+ * 2. 创建数据库连接（DriverManager.getConnection）
+ * <p>
  * 运行前提：
  * - classpath 中必须包含 mysql-connector-j-8.x.jar（JDK 不内置任何数据库驱动）
  * - IDEA 中需在 Project Structure → Libraries 添加该 JAR
  * - 命令行编译运行：
- *   javac -cp ../lib/mysql-connector-j-8.4.0.jar Conn.java
- *   java  -cp .;../lib/mysql-connector-j-8.4.0.jar Section14.No14_3.Conn
- *
+ * javac -cp ../lib/mysql-connector-j-8.4.0.jar Conn.java
+ * java  -cp .;../lib/mysql-connector-j-8.4.0.jar Section14.No14_3.Conn
+ * <p>
  * ⚠️ JDBC 4.0+（JDK 6+）已支持自动加载驱动，Class.forName() 步骤可省略。
- *    但教材中保留了此写法以保持代码意图清晰。
+ * 但教材中保留了此写法以保持代码意图清晰。
  */
 public class Conn {
     private Connection con;    // 数据库连接对象
 
     /**
      * 获取数据库连接
-     *
+     * <p>
      * 执行流程：
-     *   1. Class.forName() 加载驱动类 → 驱动自动注册到 DriverManager
-     *   2. DriverManager.getConnection() 建立到 MySQL 服务器的 TCP 连接
+     * 1. Class.forName() 加载驱动类 → 驱动自动注册到 DriverManager
+     * 2. DriverManager.getConnection() 建立到 MySQL 服务器的 TCP 连接
      *
      * @return Connection 数据库连接对象，连接失败时返回 null
      */
@@ -67,10 +67,10 @@ public class Conn {
 
     /**
      * 关闭数据库连接
-     *
+     * <p>
      * ⚠️ 必须在使用完毕后关闭连接，否则：
-     *   - MySQL 驱动内部创建的非守护线程（心跳、连接池等）会阻止 JVM 退出
-     *   - 数据库服务端连接数被耗尽，导致后续连接失败
+     * - MySQL 驱动内部创建的非守护线程（心跳、连接池等）会阻止 JVM 退出
+     * - 数据库服务端连接数被耗尽，导致后续连接失败
      */
     public void closeConnection() {
         if (con != null) {
