@@ -1,0 +1,45 @@
+========================================
+  远程数据库连接信息备忘
+========================================
+
+服务器地址：43.139.248.201
+
+──────────────────────────────────────
+1. MySQL
+──────────────────────────────────────
+  端口：13306
+  用户名：root
+  密码：Xatf6naxDiLdSsAb
+  数据库：test
+  JDBC URL：jdbc:mysql://43.139.248.201:13306/test
+  驱动 JAR：lib/mysql-connector-j-8.4.0.jar
+  驱动类名：com.mysql.cj.jdbc.Driver
+
+──────────────────────────────────────
+2. PostgreSQL
+──────────────────────────────────────
+  端口：35432
+  用户名：postgres
+  密码：daSfFRbpxbSDXGJf
+  JDBC URL：jdbc:postgresql://43.139.248.201:35432/
+  驱动类名：org.postgresql.Driver
+
+──────────────────────────────────────
+3. MongoDB
+──────────────────────────────────────
+  端口：27017
+  用户名：mongodb
+  密码：PdYry5NXn5zP8zdt
+  连接串：mongodb://mongodb:PdYry5NXn5zP8zdt@43.139.248.201:27017/
+  （MongoDB 不使用 JDBC，需使用 MongoDB Java Driver）
+
+──────────────────────────────────────
+IDEA 配置说明
+──────────────────────────────────────
+  驱动 JAR 已下载到项目根目录：lib/mysql-connector-j-8.4.0.jar
+  IDEA 中添加依赖步骤：
+    File → Project Structure → Libraries
+    → 点击 "+" → Java → 选择 lib/mysql-connector-j-8.4.0.jar
+    → 勾选 untitled 模块 → Apply → OK
+
+========================================
