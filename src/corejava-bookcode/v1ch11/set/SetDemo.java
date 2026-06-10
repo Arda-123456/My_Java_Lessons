@@ -1,0 +1,19 @@
+package corejava;
+
+import module java.base;
+import module java.logging;
+
+class SetDemo {
+    void main() {
+        Logger.getLogger("com.horstmann").setLevel(Level.FINEST);
+        var handler = new ConsoleHandler();
+        handler.setLevel(Level.FINEST);
+        Logger.getLogger("com.horstmann").addHandler(handler);
+
+        var parts = new HashSet<Item>();
+        parts.add(new Item("Toaster", 1279));
+        parts.add(new Item("Microwave", 4104));
+        parts.add(new Item("Toaster", 1279));
+        System.out.println(parts);
+    }
+}

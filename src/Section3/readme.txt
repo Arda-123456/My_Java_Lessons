@@ -1,6 +1,6 @@
 第三章 流程控制
-3.1.程序结构：顺序、选择、循环
-3.2.条件语句 if、if--else、if--else if--else、switch
+3.1程序结构：顺序、选择、循环
+3.2条件语句 if、if--else、if--else if--else、switch
 3.2.1 if 语句
 3.2.2 if--else
 3.2.3 if--else if--else
