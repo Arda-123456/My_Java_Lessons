@@ -67,14 +67,14 @@ public class SimpleClass { ... }
 
 #### RetentionPolicy 深入理解
 
-```
-源代码 (.java)  ──编译──▶  字节码 (.class)  ──加载──▶  运行时 JVM
-      │                           │                          │
-      │    SOURCE 级别注解        │    CLASS 级别注解        │  RUNTIME 级别注解
-      │    编译时丢弃             │    运行时不可见          │  反射可读取
-      ▼                           ▼                          ▼
-   @Override                  （默认值）               框架注解常用
-   @SuppressWarnings         Lombok 字节码操作        Spring / JPA / MyBatis
+```mermaid
+graph LR
+    A["源代码 (.java)"] -->|编译| B["字节码 (.class)"]
+    B -->|加载| C["运行时 JVM"]
+
+    A -->|"SOURCE 级别<br/>编译时丢弃"| S["@Override<br/>@SuppressWarnings"]
+    B -->|"CLASS 级别<br/>运行时不可见（默认值）<br/>Lombok 字节码操作"| CL["Lombok @Data 等"]
+    C -->|"RUNTIME 级别<br/>反射可读取"| R["Spring / JPA / MyBatis<br/>框架注解"]
 ```
 
 **选择建议**：
