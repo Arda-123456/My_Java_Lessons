@@ -1,0 +1,63 @@
+{
+  "_comment": "books.json —— 与 books.xml 等价的 JSON 格式，用于对比两种数据格式",
+  "bookstore": {
+    "book": [
+      {
+        "category": "编程",
+        "isbn": "978-7-111-69785-3",
+        "lang": "zh-CN",
+        "title": "Java核心技术 卷I：基础知识（第12版）",
+        "author": ["Cay S. Horstmann"],
+        "publisher": "机械工业出版社",
+        "year": 2023,
+        "price": {
+          "currency": "CNY",
+          "value": 169.00
+        },
+        "description": "Java基础教程，涵盖语言核心特性、面向对象、集合框架、泛型、异常处理等"
+      },
+      {
+        "category": "编程",
+        "isbn": "978-7-111-71489-4",
+        "lang": "zh-CN",
+        "title": "Java核心技术 卷II：高级特性（第12版）",
+        "author": ["Cay S. Horstmann"],
+        "publisher": "机械工业出版社",
+        "year": 2024,
+        "price": {
+          "currency": "CNY",
+          "value": 189.00
+        },
+        "description": "Java高级特性，包括流、XML处理、网络编程、安全、国际化等"
+      },
+      {
+        "category": "数据库",
+        "isbn": "978-7-111-67832-8",
+        "lang": "zh-CN",
+        "title": "高性能MySQL（第4版）",
+        "author": ["Silvia Botros", "Jeremy Tinley"],
+        "publisher": "机械工业出版社",
+        "year": 2022,
+        "price": {
+          "currency": "CNY",
+          "value": 128.00
+        },
+        "description": "MySQL性能优化与运维指南，涵盖索引优化、查询调优、高可用架构"
+      },
+      {
+        "category": "框架",
+        "isbn": "978-7-115-57442-2",
+        "lang": "zh-CN",
+        "title": "Spring Boot实战（第5版）",
+        "author": ["Craig Walls"],
+        "publisher": "人民邮电出版社",
+        "year": 2022,
+        "price": {
+          "currency": "CNY",
+          "value": 89.00
+        },
+        "description": "Spring Boot框架入门与进阶，涵盖自动配置、Web开发、数据访问、安全"
+      }
+    ]
+  }
+}

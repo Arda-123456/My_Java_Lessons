@@ -1,0 +1,30 @@
+<!--
+    bookstore.dtd —— 书店目录的文档类型定义
+    用于验证 books.xml 的结构合法性
+
+    DTD 要点：
+    - ELEMENT 定义元素结构和嵌套关系
+    - ATTLIST 定义元素属性及其约束（#REQUIRED / #IMPLIED / 默认值）
+    - CDATA 表示任意文本，(#PCDATA) 表示纯文本内容
+    - + 表示一个或多个，* 表示零个或多个，? 表示可选
+-->
+
+<!-- 根元素：包含一个或多个 book -->
+<!ELEMENT bookstore (book+)>
+
+<!-- book 元素：必须包含以下子元素 -->
+<!ELEMENT book (title, author+, publisher, year, price, description?)>
+<!ATTLIST book
+    category CDATA #REQUIRED
+    isbn     CDATA #REQUIRED
+    lang     CDATA "zh-CN"
+>
+
+<!-- 子元素定义 -->
+<!ELEMENT title       (#PCDATA)>
+<!ELEMENT author      (#PCDATA)>
+<!ELEMENT publisher   (#PCDATA)>
+<!ELEMENT year        (#PCDATA)>
+<!ELEMENT price       (#PCDATA)>
+<!ATTLIST price currency CDATA "CNY">
+<!ELEMENT description (#PCDATA)>
