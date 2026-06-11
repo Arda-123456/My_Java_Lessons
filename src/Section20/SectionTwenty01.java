@@ -410,7 +410,7 @@ public class SectionTwenty01 {
         System.out.println("  └─────────────────────────────────────────────────────────────┘");
         System.out.println();
         System.out.println("  实用建议:");
-        System.out.println("    • 注解是 Spring 等框架的核心机制，务必理解");
+        System.out.println("    • 注解是 Spring 等框架的核心机制，务必理解（详见 summary）");
         System.out.println("    • 自定义注解 + 反射 可以实现简单的 ORM 映射");
         System.out.println("    • JavaCompiler 在 OJ 系统和动态代码生成中常用");
         System.out.println();
