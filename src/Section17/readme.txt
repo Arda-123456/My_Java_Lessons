@@ -23,6 +23,20 @@ Java中Socket编程适合自定义协议的长连接通信（如聊天服务器�
 一个ServerSocket一次只能accept()一个客户端连接，如果使用单线程处理，当一个客户端连接后，其他客户端必须等待。多线程服务器为每个客户端连接创建独立
 的线程（或使用线程池），使得多个客户端可以同时与服务器通信，提高并发处理能力。
 17.7小结及补充
-本章覆盖 Java 网络编程的核心 API：Socket/ServerSocket（TCP 通信）、InetAddress（DNS 解析）、URLConnection（传统 HTTP）、
-HttpClient（JDK 11+ 现代 HTTP API）、HttpServer（JDK 内置轻量级服务器）。多线程服务器推荐使用 JDK 21+ 虚拟线程。详细知识
-见 Section17_summary.md。
+17.1小结：InetAddress封装DNS解析（getByName/getAllByName/getLocalHost），Socket用于建立TCP连接并通过输入输出流收发数据。
+connectTimeout控制连接超时，soTimeout控制读取超时，两者独立配置。telnet是验证端口连通和理解协议最直接的工具。
+
+17.2小结：ServerSocket监听端口，accept()阻塞等待客户端连接后返回Socket用于通信。单线程服务器一次只能服务一个客户端，
+多线程方案（JDK 21+推荐虚拟线程Executors.newVirtualThreadPerTaskExecutor()）为每个连接分配独立线程实现并发。NIO的
+SocketChannel支持可中断I/O——阻塞中调用thread.interrupt()会抛ClosedByInterruptException，普通Socket则无效。
+
+17.3小结：URI表示资源标识符（scheme/host/port/path/query/fragment），URL是URI的子集可直接openConnection()获取数据。
+URLConnection设置超时和请求头后connect()建立连接，通过getInputStream()读取响应。POST请求需setDoOutput(true)后向
+getOutputStream()写入URL编码的表单参数。相对路径用resolve()解析，relativize()仅在base是target前缀时生效。
+
+17.4小结：HttpClient（JDK 11+，模块java.net.http）是URLConnection的现代化替代。Builder模式构建Client和Request，
+send()同步获取HttpResponse，sendAsync()返回CompletableFuture实现非阻塞请求。原生支持HTTP/2多路复用和WebSocket。
+JDK内置HttpServer（模块jdk.httpserver）可快速搭建轻量HTTP服务器，适合测试和工具场景，生产环境用Tomcat/Spring Boot。
+
+17.5小结：邮件发送基于SMTP协议（TCP 25端口），流程为HELO→MAIL FROM→RCPT TO→DATA→QUIT。Java标准库不包含邮件
+API，实际开发用JavaMail（jakarta.mail）或Spring的JavaMailSender。常用SMTP端口：Gmail 587(STARTTLS)、QQ/163 465(SSL)。
