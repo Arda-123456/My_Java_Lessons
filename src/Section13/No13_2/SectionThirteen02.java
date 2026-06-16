@@ -16,13 +16,13 @@ public class SectionThirteen02 {
      * 3. 调用Thread类的start()方法启动线程（启动之后会自动调用覆写的run()方法执行线程任务）。
      *
      * Thread类常用的构造方法如下：
-     * Thread()                              创建一个新的线程对象。
-     * Thread(Runnable target)               创建一个新线程，该线程将运行target的run()方法。
-     * Thread(Runnable target, String name)  创建一个新线程，该线程将运行target的run()方法，name为线程名称。
-     * Thread(String name)                   创建一个新线程，name为线程名称。
+     * ThreadEchoServer()                              创建一个新的线程对象。
+     * ThreadEchoServer(Runnable target)               创建一个新线程，该线程将运行target的run()方法。
+     * ThreadEchoServer(Runnable target, String name)  创建一个新线程，该线程将运行target的run()方法，name为线程名称。
+     * ThreadEchoServer(String name)                   创建一个新线程，name为线程名称。
      *
      * 继承Thread类创建一个新线程的语法如下：
-     * class MyThread extends Thread {
+     * class MyThread extends ThreadEchoServer {
      *     @Override
      *     public void run() {
      *         // 线程要执行的任务代码
@@ -50,7 +50,7 @@ public class SectionThirteen02 {
      * | interrupted()                 | boolean | 静态 | 判断当前线程是否被中断，并清除中断标志
      * | yield()                       | void    | 静态 | 提示线程调度器让出当前线程，让其他同优先级线程有机会执行
      * | sleep(long millis)            | void    | 静态 | 使当前线程休眠指定毫秒数（抛出InterruptedException）
-     * | currentThread()               | Thread  | 静态 | 获取当前正在执行的线程对象
+     * | currentThread()               | ThreadEchoServer  | 静态 | 获取当前正在执行的线程对象
      *
      * 当一个类继承了Thread类之后，该类就成为一个线程类，就需要在线程类中重写run()方法，并将实现线程任务/功能的代码写在run()方法中。然后调用
      * Thread类的start()方法启动线程，线程启动后会自动调用覆写的run()方法执行线程任务。
@@ -86,8 +86,8 @@ public class SectionThirteen02 {
      *
      * 实现Runnable接口的程序需要创建一个Thread类对象，并将Runnable接口的实现类对象作为参数传递给Thread类的构造方法中，然后调用Thread类
      * 的start()方法启动线程。Thread类中有以下构造方法：
-     * Thread(Runnable target)               创建一个新线程，该线程将运行target的run()方法。
-     * Thread(Runnable target, String name)  创建一个新线程，该线程将运行target的run()方法，name为线程名称。
+     * ThreadEchoServer(Runnable target)               创建一个新线程，该线程将运行target的run()方法。
+     * ThreadEchoServer(Runnable target, String name)  创建一个新线程，该线程将运行target的run()方法，name为线程名称。
      *
      * 使用实现Runnable接口的方式创建线程的步骤如下：
      * 1. 创建Runnable接口的实现类，并重写run()方法，run()方法中定义线程要执行的任务代码。
@@ -111,7 +111,7 @@ public class SectionThirteen02 {
      * | 推荐程度   | 不推荐（局限性大）              | 推荐（更灵活，符合面向接口编程思想）   |
      *
      * 此外，Java 8+ 可以使用Lambda表达式简化Runnable的实现：
-     * Thread thread = new Thread(() -> {
+     * ThreadEchoServer thread = new ThreadEchoServer(() -> {
      *     // 线程任务代码
      * });
      * thread.start();
@@ -150,7 +150,7 @@ public class SectionThirteen02 {
         @Override
         public void run() {
             // 注意：Runnable不是Thread的子类，不能直接调用getName()
-            // 需要通过 Thread.currentThread().getName() 获取当前线程名称
+            // 需要通过 ThreadEchoServer.currentThread().getName() 获取当前线程名称
             for (int i = 1; i <= 3; i++) {
                 System.out.println("[" + Thread.currentThread().getName() + "] 第 " + i + " 次执行");
                 try {
@@ -199,10 +199,10 @@ public class SectionThirteen02 {
         System.out.println("\n===== 示例3：Lambda表达式（Java 8+） =====");
 
         // 传统写法：
-        // Thread t5 = new Thread(new Runnable() {
+        // ThreadEchoServer t5 = new ThreadEchoServer(new Runnable() {
         //     @Override
         //     public void run() {
-        //         System.out.println("匿名内部类线程: " + Thread.currentThread().getName());
+        //         System.out.println("匿名内部类线程: " + ThreadEchoServer.currentThread().getName());
         //     }
         // });
 

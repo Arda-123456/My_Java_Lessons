@@ -114,7 +114,7 @@ public class SwingAndThread extends JFrame {
     // 修复：原代码缺少 public 修饰符，JVM要求main方法必须是 public static void
     public static void main(String[] args) {
         // SwingUtilities.invokeLater() 将GUI创建任务提交给事件派发线程(EDT)执行
-        // EDT（Event Dispatch Thread）是Swing专门用于处理GUI事件的线程
+        // EDT（Event Dispatch ThreadEchoServer）是Swing专门用于处理GUI事件的线程
         // 所有Swing组件的创建和修改都应在EDT中执行，避免线程安全问题
         SwingUtilities.invokeLater(() -> {
             new SwingAndThread();

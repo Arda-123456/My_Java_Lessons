@@ -22,7 +22,7 @@ public class SectionEleven01 {
      * <p>
      * 线程问题
      * <p>
-     * Swing组件必须在事件调度线程(Event Dispatch Thread, 简称EDT)上创建和更新，否则可能导致线程安全问题，如界面闪烁、组件显示异常、
+     * Swing组件必须在事件调度线程(Event Dispatch ThreadEchoServer, 简称EDT)上创建和更新，否则可能导致线程安全问题，如界面闪烁、组件显示异常、
      * 数据不一致等不可预测的行为。因此，在Swing程序中，所有创建和更新Swing组件的代码都应该在事件调度线程上执行。
      * <p>
      * 可以使用SwingUtilities类的方法将代码放到EDT上执行：
@@ -214,7 +214,7 @@ public class SectionEleven01 {
      * <p>
      * <p>
      * ==============================================================================
-     * EDT(Event Dispatch Thread)事件分发线程
+     * EDT(Event Dispatch ThreadEchoServer)事件分发线程
      * ==============================================================================
      * <p>
      * Swing是单线程的GUI框架，所有GUI操作都应该在事件分发线程(EDT)上执行。

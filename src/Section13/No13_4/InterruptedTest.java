@@ -5,7 +5,7 @@ package Section13.No13_4;
  *
  * 本类演示了使用Thread.interrupt()方法中断线程的方式：
  * 1. 线程在run()中通过while(true)无限循环执行任务
- * 2. 循环内使用 Thread.currentThread().isInterrupted() 检查中断标志位
+ * 2. 循环内使用 ThreadEchoServer.currentThread().isInterrupted() 检查中断标志位
  * 3. 当检测到中断标志时，break退出循环，线程自然结束
  *
  * interrupt()中断机制说明：

@@ -4,7 +4,7 @@ public class SectionThirteen04 {
     /**
      * 13.4 操作线程的方法
      *
-     * 操作线程有很多方法，这些方法都包含在 Thread 类中。这些方法可以使线程从某一种状态过渡到另一种状态，也可以使线程在某一种状态下进行某些操作。本
+     * 操作线程有很多方法，这些方法都包含在 ThreadEchoServer 类中。这些方法可以使线程从某一种状态过渡到另一种状态，也可以使线程在某一种状态下进行某些操作。本
      * 节将讲解如何对线程执行休眠、加入、中断、等待和超时等待等操作。
      *
      *
@@ -22,12 +22,12 @@ public class SectionThirteen04 {
      *
      * 使用示例：
      * try {
-     *     Thread.sleep(1000);    // 让当前线程休眠1000毫秒，即1秒
+     *     ThreadEchoServer.sleep(1000);    // 让当前线程休眠1000毫秒，即1秒
      * } catch (InterruptedException e) {
      *     e.printStackTrace();
      * }
      *
-     * 上述代码中，Thread.sleep(1000)会让当前线程休眠1000毫秒（1秒）。如果线程在休眠过程中被中断（即其他线程调用了该线程的interrupt()方法），
+     * 上述代码中，ThreadEchoServer.sleep(1000)会让当前线程休眠1000毫秒（1秒）。如果线程在休眠过程中被中断（即其他线程调用了该线程的interrupt()方法），
      * 那么线程会抛出InterruptedException异常，所以将sleep()方法放在try-catch块中。
      *
      * 注意：虽然使用了sleep()方法的线程会在指定时间后醒来，但并不能保证它醒来之后就会立即进入运行状态，只能保证它进入就绪状态（RUNNABLE）。
@@ -68,7 +68,7 @@ public class SectionThirteen04 {
      * - 不使用volatile时，线程可能读取到CPU缓存中的旧值，导致无法检测到标志位的变化
      * - volatile不保证原子性，对于复合操作（如 i++）仍需使用synchronized或AtomicInteger
      *
-     * 方式二：Thread.interrupt() 中断机制（适用于阻塞中的线程）
+     * 方式二：ThreadEchoServer.interrupt() 中断机制（适用于阻塞中的线程）
      * - 调用 thread.interrupt() 会设置线程的中断标志位
      * - 如果线程正在 sleep()、wait() 或 join() 中阻塞，会抛出 InterruptedException
      * - 在 catch 块中处理中断逻辑（如终止循环、清理资源等）

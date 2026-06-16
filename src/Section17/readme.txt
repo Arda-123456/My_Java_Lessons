@@ -23,3 +23,6 @@ Java中Socket编程适合自定义协议的长连接通信（如聊天服务器�
 一个ServerSocket一次只能accept()一个客户端连接，如果使用单线程处理，当一个客户端连接后，其他客户端必须等待。多线程服务器为每个客户端连接创建独立
 的线程（或使用线程池），使得多个客户端可以同时与服务器通信，提高并发处理能力。
 17.7小结及补充
+本章覆盖 Java 网络编程的核心 API：Socket/ServerSocket（TCP 通信）、InetAddress（DNS 解析）、URLConnection（传统 HTTP）、
+HttpClient（JDK 11+ 现代 HTTP API）、HttpServer（JDK 内置轻量级服务器）。多线程服务器推荐使用 JDK 21+ 虚拟线程。详细知识
+见 Section17_summary.md。

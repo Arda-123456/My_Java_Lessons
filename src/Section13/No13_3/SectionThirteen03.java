@@ -9,12 +9,12 @@ public class SectionThirteen03 {
      *
      *
      * ==============================================================================
-     * Java Thread.State 枚举（6种状态）
+     * Java ThreadEchoServer.State 枚举（6种状态）
      * ==============================================================================
      *
      * 注意：教材描述的是经典的"五状态模型"，而Java的Thread.State枚举实际定义了6种状态，这是更精确的划分：
      *
-     * | Thread.State 枚举值 | 含义                 | 对应教材术语 |
+     * | ThreadEchoServer.State 枚举值 | 含义                 | 对应教材术语 |
      * |--------------------|----------------------|-------------|
      * | NEW                | 线程已创建但尚未启动    | 出生状态     |
      * | RUNNABLE           | 线程正在运行或等待CPU调度 | 就绪+运行   |
@@ -53,12 +53,12 @@ public class SectionThirteen03 {
      *
      * 替代方案：
      * - 使用 volatile boolean 标志位控制线程退出（教材13.4.3有涉及）
-     * - 使用 Thread.interrupt() 中断机制
+     * - 使用 ThreadEchoServer.interrupt() 中断机制
      */
 
     public static void main(String[] args) throws InterruptedException {
         // ======================================================================
-        // 示例：观察线程生命周期各状态（Thread.State枚举的6种状态）
+        // 示例：观察线程生命周期各状态（ThreadEchoServer.State枚举的6种状态）
         // ======================================================================
         System.out.println("===== 线程生命周期状态演示 =====\n");
 

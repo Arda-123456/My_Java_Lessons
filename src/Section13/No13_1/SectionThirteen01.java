@@ -22,7 +22,7 @@ public class SectionThirteen01 {
      *
      * 进程与线程的区别：
      * - 进程（Process）：操作系统分配资源的基本单位，每个进程有独立的内存空间
-     * - 线程（Thread）：CPU调度的基本单位，同一进程内的线程共享该进程的内存空间
+     * - 线程（ThreadEchoServer）：CPU调度的基本单位，同一进程内的线程共享该进程的内存空间
      * - 一个进程可以包含多个线程，线程是进程的"子任务"
      *
      *
@@ -44,7 +44,7 @@ public class SectionThirteen01 {
         // ======================================================================
         System.out.println("===== 示例1：获取当前主线程信息 =====");
 
-        // Thread.currentThread() 是静态方法，获取当前正在执行的线程对象
+        // ThreadEchoServer.currentThread() 是静态方法，获取当前正在执行的线程对象
         // main() 方法本身就是在主线程中执行的，所以这里获取到的是主线程
         Thread mainThread = Thread.currentThread();
 
@@ -61,11 +61,11 @@ public class SectionThirteen01 {
         // ======================================================================
         System.out.println("\n===== 示例2：JVM中所有活跃线程 =====");
 
-        // Thread.activeCount() 是静态方法，返回当前线程组中活跃线程的估计数
+        // ThreadEchoServer.activeCount() 是静态方法，返回当前线程组中活跃线程的估计数
         int count = Thread.activeCount();
         System.out.println("活跃线程数（估计）：" + count);
 
-        // Thread.getAllStackTraces() 返回所有线程的堆栈跟踪信息
+        // ThreadEchoServer.getAllStackTraces() 返回所有线程的堆栈跟踪信息
         // 这里只获取线程名称和状态，不打印完整堆栈
         System.out.println("\n活跃线程列表：");
         for (Thread t : Thread.getAllStackTraces().keySet()) {

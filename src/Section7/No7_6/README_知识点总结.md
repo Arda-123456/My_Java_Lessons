@@ -227,7 +227,7 @@ runnable.run();
 Thread thread = new Thread() {
     @Override
     public void run() {
-        System.out.println("匿名内部类：继承 Thread 类");
+        System.out.println("匿名内部类：继承 ThreadEchoServer 类");
     }
 };
 thread.run();

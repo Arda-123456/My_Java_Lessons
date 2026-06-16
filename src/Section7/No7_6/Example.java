@@ -250,11 +250,11 @@ class TestRunning7_6_4 {
         runnable.run();
         
         // 2. 继承抽象类
-        System.out.println("\n2. 继承 Thread 类：");
+        System.out.println("\n2. 继承 ThreadEchoServer 类：");
         Thread thread = new Thread() {
             @Override
             public void run() {
-                System.out.println("   匿名内部类：Thread 类的 run() 方法");
+                System.out.println("   匿名内部类：ThreadEchoServer 类的 run() 方法");
             }
         };
         thread.run();
@@ -290,7 +290,7 @@ class TestRunning7_6_4 {
         
         System.out.println("\n【匿名内部类的应用场景】");
         System.out.println("1. GUI 事件处理（按钮点击、窗口关闭等）");
-        System.out.println("2. 线程创建（Runnable、Thread）");
+        System.out.println("2. 线程创建（Runnable、ThreadEchoServer）");
         System.out.println("3. 回调函数实现");
         System.out.println("4. 集合排序（Comparator）");
         System.out.println("5. 函数式编程（Java 8 前）");

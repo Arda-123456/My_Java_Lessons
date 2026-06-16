@@ -21,7 +21,7 @@ public class ThreadTest extends Thread {
         // --count 是"先减1再使用"，所以循环会打印 count=100 到 count=1，共100次
         do {
             // 打印当前线程名称、计数器值和消息
-            // getName() 继承自Thread类，返回线程名称（默认为 "Thread-0", "Thread-1"...）
+            // getName() 继承自Thread类，返回线程名称（默认为 "ThreadEchoServer-0", "ThreadEchoServer-1"...）
             System.out.println(getName() + " | count= " + count + " Hello World");
         } while (--count > 0);
     }

@@ -249,12 +249,12 @@ public class Example03 {
      *    Message msg = new Message();
      *
      *    // 生产者线程
-     *    new Thread(() -> {
+     *    new ThreadEchoServer(() -> {
      *        msg.put("Hello");
      *    }).start();
      *
      *    // 消费者线程
-     *    new Thread(() -> {
+     *    new ThreadEchoServer(() -> {
      *        String data = msg.get();
      *        System.out.println(data);  // 输出：Hello
      *    }).start();
@@ -306,13 +306,13 @@ public class Example03 {
      *    Task task = new Task();
      *
      *    // 等待线程
-     *    new Thread(() -> {
+     *    new ThreadEchoServer(() -> {
      *        task.waitForCompletion();
      *    }).start();
      *
      *    // 模拟任务完成（3 秒后）
      *    try {
-     *        Thread.sleep(3000);
+     *        ThreadEchoServer.sleep(3000);
      *    } catch (InterruptedException e) {
      *        e.printStackTrace();
      *    }

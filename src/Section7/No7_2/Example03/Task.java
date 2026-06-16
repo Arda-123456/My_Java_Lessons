@@ -122,7 +122,7 @@ public class Task {
         }, "等待者 2");
         
         // 不启动完成者线程，让任务永远不完成
-        // Thread completer2 = new Thread(...)  // 不创建这个线程
+        // ThreadEchoServer completer2 = new ThreadEchoServer(...)  // 不创建这个线程
         
         waiter2.start();
         waiter2.join();  // 等待超时

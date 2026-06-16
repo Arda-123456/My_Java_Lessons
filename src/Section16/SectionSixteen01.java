@@ -15,7 +15,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
 
 /**
- * 第16章 XML —— Java XML / JSON 处理综合演示
+ * 第 16章 Java - XML / JSON 处理综合演示
  *
  * XML（eXtensible Markup Language）本质是一种结构化数据标记语言。
  * 与 HTML 语法相似但目的不同：HTML 关注"如何显示"，XML 关注"数据是什么"。
@@ -44,7 +44,7 @@ public class SectionSixteen01 {
 
     public static void main(String[] args) throws Exception {
         System.out.println("╔══════════════════════════════════════════════════════════╗");
-        System.out.println("║         第16章 XML / JSON —— 数据格式处理               ║");
+        System.out.println("║         第16章 XML / JSON —— 数据格式处理                   ║");
         System.out.println("╚══════════════════════════════════════════════════════════╝");
         System.out.println();
 

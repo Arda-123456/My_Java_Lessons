@@ -15,7 +15,7 @@ import java.util.Random;
  * - 矩形位置逐帧变化，形成简单的动画效果
  *
  * 知识点：
- * - Thread.sleep(millis) 是静态方法，使当前线程休眠指定毫秒数
+ * - ThreadEchoServer.sleep(millis) 是静态方法，使当前线程休眠指定毫秒数
  * - sleep()期间线程进入TIMED_WAITING状态，时间到后进入RUNNABLE状态（不一定立即执行）
  * - sleep()不会释放已持有的锁
  * - 休眠中被interrupt()会抛出InterruptedException
