@@ -160,9 +160,10 @@ public class Example {
 }
 ```
 
-> 💡 **现代写法：var 局部变量类型推断（JDK 11+，JDK 25 可用）**
+> 💡 **现代写法：var 局部变量类型推断（JDK 10+，JDK 25 可用）**
 >
-> Java 11 引入了 `var` 关键字，用于局部变量的类型推断。编译器会根据右侧的赋值自动推断变量类型：
+> Java 10 引入了 `var` 保留类型名，用于局部变量的类型推断。编译器会根据右侧的赋值自动推断变量类型。
+> 注意：`var` 不是关键字，而是保留类型名，这意味着 `var` 可以作为变量名使用（但不推荐）。
 >
 > ```java
 > // 旧写法：显式声明类型
@@ -178,14 +179,59 @@ public class Example {
 > var fis = new FileInputStream("data.txt");          // 推断为 FileInputStream
 > ```
 >
+> **var 与各基本类型的推断规则**：
+>
+> | 写法 | 推断类型 | 说明 |
+> |------|---------|------|
+> | `var x = 100;` | `int` | 整数字面量默认为 int |
+> | `var x = 3.14;` | `double` | 浮点字面量默认为 double |
+> | `var x = 2.5f;` | `float` | f 后缀指定为 float |
+> | `var x = 100000L;` | `long` | L 后缀指定为 long |
+> | `var x = true;` | `boolean` | 布尔值 |
+> | `var x = 'A';` | `char` | 单引号字符 |
+> | `var x = "Hello";` | `String` | 双引号字符串 |
+>
+> **var 与数组和集合**：
+> ```java
+> var numbers = new int[]{1, 2, 3, 4, 5};           // 推断为 int[]
+> var names = new String[]{"Alice", "Bob"};          // 推断为 String[]
+> var list = List.of("苹果", "香蕉", "橘子");         // 推断为 List<String>
+> var map = new HashMap<String, List<Integer>>();    // 推断为 HashMap<String, List<Integer>>
+> ```
+>
+> **var 在 for 循环中的使用**：
+> ```java
+> // 增强for循环
+> for (var fruit : list) {
+>     System.out.println(fruit);
+> }
+>
+> // 普通for循环
+> for (var i = 0; i < numbers.length; i++) {
+>     System.out.println(numbers[i]);
+> }
+> ```
+>
 > **var 的限制**：
 > - ❌ 只能用于局部变量（方法内部），不能用于成员变量
-> - ❌ 声明时必须初始化（`var x;` 不合法）
+> - ❌ 声明时必须初始化（`var x;` 不合法，编译器无法推断类型）
 > - ❌ 不能用作方法参数类型
 > - ❌ 不能用作返回值类型
-> - ❌ 不能赋值为 null（无法推断类型）
+> - ❌ 不能赋值为 null（`var x = null;` 不合法，无法推断类型）
+> - ❌ 不能使用数组初始化简写（`var arr = {1,2,3};` 不合法，需写为 `new int[]{1,2,3}`）
 >
-> **使用建议**：初学阶段建议先掌握显式类型声明，理解 Java 的类型系统后再使用 `var` 简化代码。`var` 适合类型明显、代码可读性不受影响的场景（如 `new` 对象的赋值），不适合类型不明显的场景。
+> **var 与传统声明的对比**：
+> ```java
+> // 传统写法：类型冗长
+> HashMap<String, List<Integer>> map = new HashMap<>();
+>
+> // var写法：更简洁，类型由编译器推断
+> var map = new HashMap<String, List<Integer>>();
+> ```
+>
+> **使用建议**：初学阶段建议先掌握显式类型声明，理解 Java 的类型系统后再使用 `var` 简化代码。`var` 适合类型明显、代码可读性不受影响的场景（如 `new` 对象的赋值、泛型嵌套等），不适合类型不明显的场景。变量名应能体现其含义，弥补类型不可见的不足。`var` 是编译期特性，不影响运行时性能。
+>
+> 📄 **完整示例代码**：参见 `VarTest.java`
 
 ### 2.2.3 常量
 
